@@ -1,0 +1,176 @@
+[最终结果整理版] 按最终完成阶段整理；完整原始执行记录保存在同级 regenerate_release2_20261118_233045_original.tar.gz。
+
+$ make soft TEST_NAME=add_64_cc RELEASE_MODE=2 DNUM=1
+[hekit] compiling add_64_cc with provider iie
+case: add_64_cc; inputs=[(1, 64), (1, 64)]; output=(1, 64)
+[hekit] IIE hardware layout: CB_NUM=8 CORE_NUM=64 coefficients_per_line=8 parallelism=512
+[hekit] IIE param: LOG_N=16 LOG_COL=9 LOG_BATCHSIZE=7 batch_size=128
+case_dir: /home/B/caiming/fheacc-software-platform/soft/hekit/hekit/hekit_ace_cases/add_64_cc/selected
+generated: /home/B/caiming/fheacc-software-platform/soft/hekit/hekit/hekit_ace_cases/add_64_cc/selected/generated.cc
+[hekit] validated layout: CB_NUM=8 CORE_NUM=64 PARALLELISM=512 LOG_COL=9 LOG_BATCHSIZE=7 batch_size=128
+[hekit] staged generated code and context in /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include encr.c generated.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o add_64_cc_enc.ace
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include -DHEKIT_REPORT_SCRIPT=\"/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/report_decrypt_result.py\" decr.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o add_64_cc_dec.ace
+mkdir -p ../bin
+cp -f add_64_cc_enc.ace ../bin/add_64_cc_enc.ace
+cp -f add_64_cc_dec.ace ../bin/add_64_cc_dec.ace
+rm -rf soft/clib/tests/tests/add_64_cc/golden/plain/
+rm -rf soft/clib/tests/tests/add_64_cc/golden/key/
+rm -rf soft/hekit/hekit/hekit_ace_cases/add_64_cc/
+src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/add_64_cc/add_64_cc.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o xuantie-lib/lib/clib/vtimer.o xuantie-lib/lib/clib/uart.o xuantie-lib/lib/clib/intc.o xuantie-lib/lib/clib/fputc.o xuantie-lib/lib/newlib_wrap/printf.o xuantie-lib/lib/newlib_wrap/vasprintf.o xuantie-lib/lib/newlib_wrap/__thead_printf.o xuantie-lib/lib/crt0.o
+rm -rf src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/add_64_cc/add_64_cc.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o xuantie-lib/lib/clib/vtimer.o xuantie-lib/lib/clib/uart.o xuantie-lib/lib/clib/intc.o xuantie-lib/lib/clib/fputc.o xuantie-lib/lib/newlib_wrap/printf.o xuantie-lib/lib/newlib_wrap/vasprintf.o xuantie-lib/lib/newlib_wrap/__thead_printf.o xuantie-lib/lib/crt0.o tests/add_64_cc/bin/add_64_cc_gm
+src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/add_64_cc/add_64_cc.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o
+mkdir -p tests/add_64_cc/bin
+mkdir -p tests/add_64_cc/data
+mkdir -p tests/add_64_cc/nttw/ntt
+mkdir -p tests/add_64_cc/nttw/intt
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "clib_profile.cc" --source "src/clib_profile.cc" --target "src/clib_profile.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/clib_profile.cc -o src/clib_profile.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "define.cc" --source "src/define.cc" --target "src/define.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/define.cc -o src/define.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "evk_map.cc" --source "src/evk_map.cc" --target "src/evk_map.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/evk_map.cc -o src/evk_map.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "poly_op.cc" --source "src/poly_op.cc" --target "src/poly_op.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/poly_op.cc -o src/poly_op.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "cipher_op.cc" --source "src/cipher_op.cc" --target "src/cipher_op.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/cipher_op.cc -o src/cipher_op.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "cipher2_api.cc" --source "src/cipher2_api.cc" --target "src/cipher2_api.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/cipher2_api.cc -o src/cipher2_api.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "rf_live_log.cc" --source "src/rf_live_log.cc" --target "src/rf_live_log.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/rf_live_log.cc -o src/rf_live_log.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "hekit_bootstrap.cc" --source "src/hekit_bootstrap.cc" --target "src/hekit_bootstrap.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/hekit_bootstrap.cc -o src/hekit_bootstrap.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "hardware_image_writer.cc" --source "src/hardware_image_writer.cc" --target "src/hardware_image_writer.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/hardware_image_writer.cc -o src/hardware_image_writer.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "bootstrap.cc" --source "src/bootstrap.cc" --target "src/bootstrap.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/bootstrap.cc -o src/bootstrap.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "memsystem.cc" --source "src/memsystem.cc" --target "src/memsystem.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/memsystem.cc -o src/memsystem.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "dnum.cc" --source "src/dnum.cc" --target "src/dnum.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/dnum.cc -o src/dnum.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "pcmv.cc" --source "src/pcmv.cc" --target "src/pcmv.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/pcmv.cc -o src/pcmv.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "config.cc" --source "src/config.cc" --target "src/config.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/config.cc -o src/config.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "encode.cc" --source "src/encode.cc" --target "src/encode.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/encode.cc -o src/encode.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "assem.cc" --source "src/assem.cc" --target "src/assem.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/assem.cc -o src/assem.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "add_64_cc.cc" --source "tests/add_64_cc/add_64_cc.cc" --target "tests/add_64_cc/add_64_cc.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c tests/add_64_cc/add_64_cc.cc -o tests/add_64_cc/add_64_cc.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "common.cc" --source "src/golden/common.cc" --target "src/golden/common.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/common.cc -o src/golden/common.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "autom.cc" --source "src/golden/autom.cc" --target "src/golden/autom.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/autom.cc -o src/golden/autom.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "crb.cc" --source "src/golden/crb.cc" --target "src/golden/crb.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/crb.cc -o src/golden/crb.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "compile" --name "ntt.cc" --source "src/golden/ntt.cc" --target "src/golden/ntt.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/ntt.cc -o src/golden/ntt.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "link" --name "golden_link" --target "tests/add_64_cc/bin/add_64_cc_gm" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/add_64_cc/add_64_cc.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o -Itests/add_64_cc/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -o tests/add_64_cc/bin/add_64_cc_gm
+rm -f src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/add_64_cc/add_64_cc.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.dm62lF" --kind "runtime" --name "golden_main" --target "tests/add_64_cc/bin/add_64_cc_gm" -- bash -c 'ulimit -s 32768 -n 65535 && OMP_NUM_THREADS=1 ./tests/add_64_cc/bin/add_64_cc_gm add_64_cc'
+[Info:] benchmark name is : add_64_cc
+------------- params --------------
+-- N : 65536
+-- col : 512
+-- batchsize : 128
+-- L : 2
+-- K : 3
+-- CB NUM : 8
+-----------------------------------
+[INFO:] complete main graph compute
+[INFO:] complete traceToInst.py
+Wrote mb_instr.hex/.depth and 8 CB hex/.depth files to './'
+[INFO:] complete transInstrToAccFormat.py
+trace contract audit: ./instr_trace.txt
+  ops=212 rf_bank_num=3 poly_len=128 strict=False liveness=False
+  summary: errors=0 warns=0 -> PASS
+[scan] mb: finished 9 instructions
+[scan] cb0: finished 40 instructions
+[scan] cb1: finished 40 instructions
+[scan] cb2: finished 22 instructions
+[scan] cb3: finished 22 instructions
+[scan] cb4: finished 22 instructions
+[scan] cb5: finished 22 instructions
+[scan] cb6: finished 22 instructions
+[scan] cb7: finished 22 instructions
+Hardware sync audit: PASS
+  mb: 9 instructions; depth=9; END=1; binary=0.000 MiB; 256-bit padding=3 words
+  cb0: 40 instructions; depth=40; END=1; binary=0.000 MiB; 256-bit padding=0 words
+  cb1: 40 instructions; depth=40; END=1; binary=0.000 MiB; 256-bit padding=0 words
+  cb2: 22 instructions; depth=22; END=1; binary=0.000 MiB; 256-bit padding=2 words
+  cb3: 22 instructions; depth=22; END=1; binary=0.000 MiB; 256-bit padding=2 words
+  cb4: 22 instructions; depth=22; END=1; binary=0.000 MiB; 256-bit padding=2 words
+  cb5: 22 instructions; depth=22; END=1; binary=0.000 MiB; 256-bit padding=2 words
+  cb6: 22 instructions; depth=22; END=1; binary=0.000 MiB; 256-bit padding=2 words
+  cb7: 22 instructions; depth=22; END=1; binary=0.000 MiB; 256-bit padding=2 words
+  Ordered MB stages: {}
+  Issue counts: {}
+  Loader capacity NOT verified; provide --instr-capacity-mib for the actual deployment.
+  Static handshake checks only: no proof of FPGA progress, DMA completeness, link health, numerical correctness, or deployed RTL compatibility.
+  JSON: ../sync_report.json
+Finished splitting 64 NTT files and 64 INTT files into merged CB outputs under /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/nttw/ntt_intt_merged using /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/include/param.hh (CB_NUM=8, L=2, K=3, NTT depth=138, INTT depth=138, INTT offset multiplier=1, log=/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/nttw/ntt_intt_merged/transNttWinFormat.log)
+work dictory is /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/data
+ntt_trace trans end
+[INFO:] complete transNttTraeFormat.py
+✅ [GOLDEN MODEL] Finished processing benchmark: add_64_cc
+make decrypt
+[decrypt] DeMont applied: R=2^34, Q limbs=2, components=2
+[decrypt] result_path=soft/clib/tests/tests/add_64_cc/data/tmp_result.json
+output: decrypted=[-1.6950879, -0.23238879, 0.86023754, 0.85599527, -0.62946361, 3.259242, -0.78913257, -1.7796686, ...] len=32768
+output: expected_name=output
+output: expected=[-1.6950879, -0.23238879, 0.86023754, 0.85599527, -0.62946361, 3.259242, -0.78913257, -1.7796686, ...] len=64
+output: compared_prefix_len=64, decrypted_len=32768
+output: max_abs_error=8.043510e-12, max_rel_error=1.159817e-10, atol=1.000e-04, rtol=1.000e-04, status=OK
+rm -rf soft/clib/tests/tests/add_64_cc/plain/
+rm -rf soft/clib/tests/tests/add_64_cc/key/
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include -DHEKIT_REPORT_SCRIPT=\"/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/report_decrypt_result.py\" /tmp/hekit-runtime-decoder-r_lx9wuu/decr.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/runtime/bin/decrypt
+Parameters/context/layout changed: preserved encrypted inputs must be reencrypted.
+HEKit FPGA runtime exported: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/runtime
+
+========== make soft timing breakdown ==========
+benchmark=add_64_cc release_mode=2 LOG_N=16 N=65536 L=2 K=3
+Root pipeline (stages are contained in total):
+  geneC                              9.17 s
+  gene_encr_dec                     0.438 s
+  hekit_refresh_input_cipher        0.297 s
+  gene_riscv                     1m 04.95s
+  runtime                           0.263 s
+Compilation and link:
+  wall span                     1m 02.59s
+  compile task wall sum         1m 01.07s
+  compile user CPU                 57.23 s
+  compile system CPU                3.65 s
+  peak child RSS                   488.5 MiB
+  link task wall sum               0.161 s
+  Slowest translation units:
+      11.898 s  src/cipher2_api.cc
+      10.956 s  src/clib_profile.cc
+       8.888 s  src/bootstrap.cc
+       4.515 s  src/hekit_bootstrap.cc
+       3.017 s  src/hardware_image_writer.cc
+       2.772 s  src/dnum.cc
+       2.536 s  src/golden/crb.cc
+       2.203 s  src/config.cc
+       1.861 s  src/golden/ntt.cc
+       1.793 s  src/memsystem.cc
+Model runtime:
+  golden_main                       0.697 s
+Python post-processing:
+  traceToInst                       0.038 s
+  transInstrToAccFormat             0.038 s
+  check_trace_contract              0.022 s
+  check_hardware_sync               0.057 s
+  transNttWinFormat                 0.152 s
+  transNttTraceFormat               0.049 s
+Total (not added to the nested stages above):
+  make_soft                      1m 15.43s
+Result: SUCCESS
+TSV: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/data/make_soft_timing.tsv
+================================================
+
+========== accelerator cycle profile ==========
+profile=/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/data/clib_profile.md
+[accelerator cycle summary]
+
+category device total_cycles total_exe_cycles total_mem_cycles total_sync_cycles total_crb_cycles
+0 CB0 2084 568 1516 0 0
+0 CB1 2084 568 1516 0 0
+0 CB2 0 0 0 0 0
+0 CB3 0 0 0 0 0
+0 CB4 0 0 0 0 0
+0 CB5 0 0 0 0 0
+0 CB6 0 0 0 0 0
+0 CB7 0 0 0 0 0
+0 MB 0 0 0 0 0
+
+================================================
+
+$ make encrypt
+python3 bin/runtime_tool.py encrypt --input-dir "input" --output-dir "encrypted"
+Encrypted inputs and HBM patches: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/runtime/encrypted
+
+$ make install-input
+python3 bin/runtime_tool.py install-input --backend "fpga" --input-dir "encrypted" --data-dir "../data"
+FPGA input files exported: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/add_64_cc/data/input_init_mem_depth.hex
+
+[final result] generation=OK; runtime_input_export=OK; numerical_result=OK

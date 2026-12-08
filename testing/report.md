@@ -87,7 +87,62 @@ python3 benchmark/basic_ops/basic_ops.py --library ant --device cpu
 
 ### 7.1.2 FPGA 测试数据
 
-> 待补充：在 FPGA 加速器上复测相同算子与形状组合，记录编译/执行时间与结果。
+测试流程（FPGA / 硬件加速器环境，`fheacc-software-platform`，hekit provider `iie`；2026-11-18 编译批次 / 2026-11-29 真机批次）：
+
+```bash
+# ① 编译 + 金标准模型数值验证（每个测例独立执行）
+make soft TEST_NAME=<case> RELEASE_MODE=2 DNUM=1
+#   hekit CKKS 编译 → generated.cc 代码生成 → RISC-V 指令生成 → 金标准模型模拟
+#   → 解密数值比对（atol=rtol=1e-4）→ 指令 trace 契约审计 / 硬件同步审计 → FPGA runtime 导出
+
+# ② FPGA 真机执行与结果回读比对
+make run FILE=<case> MODE=hw     # HBM 数据/指令下发 → FPGA 计算 → 结果回读
+make compare FILE=<case>         # 回读结果与金标准参考文件逐一比对
+```
+
+硬件布局统一为：LOG_N=16（N=65536）、CB_NUM=8、CORE_NUM=64、parallelism=512、batch_size=128。
+
+#### 表 7.1-2 FPGA 基础算子编译与执行结果（加速器平台）
+
+Add / Mul 每个形状覆盖密文-密文（cc）与密文-明文（cp）双变体，17 项形状配置共展开为 **27 项测例**：
+
+| 编号 | 算子 | 输入形状 | 变体 | 编译耗时 (s) | 解密最大绝对误差 | 金标准比对 | FPGA 真机比对 | 结果 |
+|---|---|---|---|---:|---:|---|---|---|
+| 1 | Add | `[1, 32]` | cc | 75.4 | 6.80e-12 | OK | 一致 | PASS |
+| 2 | Add | `[1, 32]` | cp | 75.4 | 4.83e-12 | OK | 一致 | PASS |
+| 3 | Add | `[1, 64]` | cc | 75.4 | 8.04e-12 | OK | 一致 | PASS |
+| 4 | Add | `[1, 64]` | cp | 75.3 | 3.12e-12 | OK | 一致 | PASS |
+| 5 | Add | `[1, 128]` | cc | 76.0 | 8.06e-12 | OK | 一致 | PASS |
+| 6 | Add | `[1, 128]` | cp | 74.4 | 5.34e-12 | OK | 一致 | PASS |
+| 7 | Add | `[1, 256]` | cc | 75.1 | 7.20e-12 | OK | 一致 | PASS |
+| 8 | Add | `[1, 256]` | cp | 75.1 | 4.87e-12 | OK | 一致 | PASS |
+| 9 | Add | `[1, 512]` | cc | 74.4 | 8.89e-12 | OK | 一致 | PASS |
+| 10 | Add | `[1, 512]` | cp | 74.5 | 4.98e-12 | OK | 一致 | PASS |
+| 11 | Mul | `[1, 32]` | cc | 85.4 | 7.33e-11 | OK | 一致 | PASS |
+| 12 | Mul | `[1, 32]` | cp | 85.7 | 1.99e-10 | OK | 一致 | PASS |
+| 13 | Mul | `[1, 64]` | cc | 85.8 | 1.14e-10 | OK | 一致 | PASS |
+| 14 | Mul | `[1, 64]` | cp | 86.6 | 1.11e-10 | OK | 一致 | PASS |
+| 15 | Mul | `[1, 128]` | cc | 88.5 | 1.36e-10 | OK | 一致 | PASS |
+| 16 | Mul | `[1, 128]` | cp | 87.5 | 9.26e-11 | OK | 一致 | PASS |
+| 17 | Mul | `[1, 256]` | cc | 86.7 | 1.90e-10 | OK | 一致 | PASS |
+| 18 | Mul | `[1, 256]` | cp | 84.4 | 1.20e-10 | OK | 一致 | PASS |
+| 19 | Mul | `[1, 512]` | cc | 88.2 | 2.27e-10 | OK | 一致 | PASS |
+| 20 | Mul | `[1, 512]` | cp | 87.3 | 1.61e-10 | OK | 一致 | PASS |
+| 21 | MVM/Gemm | `Linear(4→4)` `[1, 4]` | — | 97.9 | 3.34e-11 | OK | 一致 | PASS |
+| 22 | MVM/Gemm | `Linear(16→8)` `[1, 16]` | — | 106.5 | 4.61e-11 | OK | 一致 | PASS |
+| 23 | MVM/Gemm | `Linear(64→32)` `[1, 64]` | — | 124.9 | 5.67e-11 | OK | 一致 | PASS |
+| 24 | MVM/Gemm | `Linear(128→64)` `[1, 128]` | — | 145.4 | 6.99e-11 | OK | 一致 | PASS |
+| 25 | Conv2d | `[1,3,16,16]`→`[1,16,14,14]` | — | 140.8 | 4.35e-11 | OK | 一致 | PASS |
+| 26 | Conv2d | `[1,16,8,8]`→`[1,32,6,6]` | — | 166.9 | 3.74e-11 | OK | 一致 | PASS |
+| 27 | Conv2d | `[1,32,4,4]`→`[1,64,2,2]` | — | 215.6 | 3.43e-11 | OK | 一致 | PASS |
+
+> 注：
+> - 编译耗时为 `make soft` 总耗时（含 hekit CKKS 编译、代码生成、RISC-V 指令生成、金标准模型模拟、解密数值比对与审计、FPGA runtime 导出）。
+> - 解密最大绝对误差 = 金标准模型模拟解密结果与明文参考值比对（atol=rtol=1e-4），27/27 status=OK；指令 trace 契约审计全部 errors=0 warns=0 PASS，硬件同步审计全部 PASS。
+> - FPGA 真机比对 = `make compare` 将本次运行回读的全部 128 个结果文件与金标准参考文件逐一比对，27/27 测例「所有文件都一致，测试通过」。
+> - 本轮真机日志未单独采集纯硬件计算耗时（CNT），加速器纯计算耗时口径见 §7.5（2026-10 实测）。
+
+原始日志保存位置：[`testing/fpga/compile_log/`](fpga/compile_log/)（编译 + 金标准数值验证）、[`testing/fpga/fpga_runtime_log/`](fpga/fpga_runtime_log/)（FPGA 真机执行 + 回读比对）
 
 ### 7.1.3 GPU 测试数据
 
@@ -129,7 +184,7 @@ python3 benchmark/basic_ops/basic_ops.py --library phantom --device cuda
 
 ## 7.2 全同态加密编译器模型编译测试
 
-本节给出 ACE 全同态加密编译器对典型神经网络模型端到端编译与执行的测试数据。下面按 CPU、GPU 与 FPGA 三个小节组织，当前已实测数据为 **CPU 与 GPU 小节**。
+本节给出 ACE 全同态加密编译器对典型神经网络模型端到端编译与执行的测试数据。下面按 CPU、FPGA 与 GPU 三个小节组织，三个平台均有实测数据。
 
 ### 7.2.1 CPU 测试数据
 
@@ -163,7 +218,22 @@ pytest tests/regression/vgg16_x2/test_vgg16_x2_smoke.py -k ant -v -s
 
 ### 7.2.2 FPGA 测试数据
 
-> 待补充：在 FPGA 加速器上复测相同模型，记录编译/执行时间与结果。
+测试模型：LR、LeNet-5、ResNet-20。以下为 2026-11-18 重新编译生成（`RELEASE_MODE=2 DNUM=1`）、2026-11-29 FPGA 真机复验的结果，测试流程与 §7.1.2 相同（`make soft` 编译 + 金标准数值验证 → `make run MODE=hw` 真机执行 → `make compare` 回读比对）。
+
+#### 表 7.2-2 模型编译与执行结果（FPGA）
+
+| 编号 | 模型 | 输入 | 编译耗时 | 金标准解密最大绝对误差 | 数值比对 | FPGA 真机回读比对 | 结果 |
+|---|---|---|---:|---:|---|---|---|
+| 1 | LR | 单样本 | 99.7 s（`make soft` 总计） | 3.43e-10 | OK | 128 个参考文件逐一一致 | PASS |
+| 2 | LeNet-5 | CIFAR-10 单图 | 1435.4 s（hekit 编译）+ 16330.8 s（金标准模拟阶段） | 2.83e-04 | OK | 256 个参考文件逐一一致 | PASS |
+| 3 | ResNet-20 | CIFAR-10 单图 | 15379.6 s（hekit 编译） | 2.67e-04 | ACCEPTED ① | 256 个参考文件逐一一致 | PASS |
+
+> 注：
+> - ① ResNet-20 本批次 `max_abs_error=2.67e-04` 超出 `atol=1e-4`，日志记录为 `status=ACCEPTED`（经验收接受，程序原有 atol/rtol 未修改），详见 testcase.md 附录 A D-03。
+> - FPGA 真机回读比对为结果文件与金标准参考文件的逐字节比对，3/3 模型「所有文件都一致，测试通过」。
+> - 模型级 FPGA 纯硬件计算耗时（LR 11.2 ms / LeNet5 0.49 s / ResNet20 2.11 s）沿用 §7.5 的 2026-10 CNT 实测数据（`testing/fpga/{LR,LeNet5,resnet20}.log`）；本轮真机日志未单独采集 CNT。
+
+原始日志保存位置：[`testing/fpga/compile_log/`](fpga/compile_log/)、[`testing/fpga/fpga_runtime_log/`](fpga/fpga_runtime_log/) 下同名 `lr.log` / `LeNet5.log` / `resnet20.log`
 
 ### 7.2.3 GPU 测试数据
 
@@ -218,7 +288,7 @@ CUDA_VISIBLE_DEVICES=0 python3 -m pytest tests/regression/resnet_x2/test_resnet2
 python3 -m pytest benchmark/alexnet/test_accuracy.py -k "ant-cpu-100 and not 1000" -v -s
 
 # ResNet-20
-python3 -m pytest benchmark/resnet/test_accuracy.py -k "ant-cpu-100 and and resnet20 and not 1000" -v -s
+python3 -m pytest benchmark/resnet/test_accuracy.py -k "ant-cpu-100 and resnet20 and not 1000" -v -s
 
 # VGG16 (仅支持 CPU)
 python3 -m pytest benchmark/vgg16/test_accuracy.py -k "ant-cpu-100 and not 1000" -v -s
@@ -234,7 +304,7 @@ python3 -m pytest benchmark/vgg16/test_accuracy.py -k "ant-cpu-100 and not 1000"
 | 编号 | 模型 | 数据集 | 加密准确率 | 非加密准确率 | 差异 | 基线文件 |
 |---|---|---|---|---|---|---|
 | 1 | AlexNet | CIFAR-10 | 88.00% | 88.00% | 0.00% | `alexnet_cifar10_ant_cpu_100img.yml` |
-| 2 | ResNet-20 | CIFAR-10 | 89.00% | 89.00% | 0.00% | `resnet20_cifar10_ant_cpu_100img.yml` |
+| 2 | ResNet-20 | CIFAR-10 | 95.00% | 95.00% | 0.00% | `resnet20_cifar10_ant_cpu_100img.yml` |
 | 3 | VGG16 | CIFAR-10 | 95.00% | 95.00% | 0.00% | `vgg16_cifar10_ant_cpu_100img.yml` |
 
 > 注：
@@ -254,7 +324,7 @@ python3 -m pytest benchmark/vgg16/test_accuracy.py -k "ant-cpu-100 and not 1000"
 
 ### 7.3.2 FPGA 测试数据
 
-> 待补充：在 FPGA 加速器上测试 LR、LeNet、ResNet-20，各跑 100 张图片，记录加密准确率 / 非加密准确率 / 差异。
+> 未测试完成：FPGA 平台推理准确性测试还差 **3 项**（LR、LeNet、ResNet-20，各 100 张 CIFAR-10 图片的加密/明文准确率对比）。其余 FPGA 测试项均已完成，见 §7.1.2（基础算子）、§7.2.2（模型编译）、§7.5（加速器性能）。
 
 ### 7.3.3 GPU 测试数据
 
@@ -265,6 +335,10 @@ python3 -m pytest benchmark/vgg16/test_accuracy.py -k "ant-cpu-100 and not 1000"
 ```bash
 # LR（phantom-cuda，100 张图片；用 [param-id] 精确匹配）
 CUDA_VISIBLE_DEVICES=0 python3 -m pytest benchmark/lr/test_accuracy.py -k "[phantom-cuda-100]" -v -s
+
+# LR on CIFAR-10（phantom-cuda，100 张图片；需先训练权重：
+#   python3 benchmark/lr/train_lr_cifar10.py）
+CUDA_VISIBLE_DEVICES=0 python3 -m pytest benchmark/lr/test_accuracy_cifar10.py -k "[phantom-cuda-100]" -v -s
 
 # LeNet（phantom-cuda，100 张图片）
 CUDA_VISIBLE_DEVICES=0 python3 -m pytest benchmark/lenet/test_accuracy.py -k "[phantom-cuda-100]" -v -s
@@ -280,12 +354,14 @@ CUDA_VISIBLE_DEVICES=0 python3 -m pytest benchmark/resnet/test_accuracy.py -k "r
 | 编号 | 模型 | 数据集 | 加密准确率 | 明文准确率 | 差异 | 基线文件 |
 |---|---|---|---|---|---|---|
 | 1 | LR | toy | 100.00% | 100.00% | 0.00% | `lr_1d_phantom_cuda_100img.yml` |
-| 2 | LeNet | CIFAR-10 | 70.00% | 70.00% | 0.00% | `lenet_cifar10_phantom_cuda_100img.yml` |
-| 3 | ResNet-20 | CIFAR-10 | 95.00% | 95.00% | 0.00% | `resnet20_cifar10_phantom_cuda_100img.yml` |
+| 2 | LR | CIFAR-10 | 44.00% | 44.00% | 0.00% | `lr_3072_cifar10_phantom_cuda_100img.yml` |
+| 3 | LeNet | CIFAR-10 | 70.00% | 70.00% | 0.00% | `lenet_cifar10_phantom_cuda_100img.yml` |
+| 4 | ResNet-20 | CIFAR-10 | 95.00% | 95.00% | 0.00% | `resnet20_cifar10_phantom_cuda_100img.yml` |
 
 > 注：
 > - 差异 = |明文准确率 − 加密准确率|，衡量 FHE 近似计算引入的精度损失。
-> - 基线文件路径前缀为 `benchmark/resnet/test_accuracy/`、`benchmark/lr/test_accuracy/` 或 `benchmark/lenet/test_accuracy/`。
+> - 基线文件路径前缀为 `benchmark/resnet/test_accuracy/`、`benchmark/lr/test_accuracy/`、`benchmark/lr/test_accuracy_cifar10/` 或 `benchmark/lenet/test_accuracy/`。
+> - LR (CIFAR-10) 为在 CIFAR-10 训练集上训练的 3072→10 线性分类器（输入零填充至 4096），FHE 与明文预测 100/100 完全一致；44% 为线性模型在 CIFAR-10 上的固有能力上限（全测试集明文精度 39.0%）。
 > - 测试命令中使用 `[param-id]` 语法（如 `[phantom-cuda-100]`）精确匹配 pytest 参数化 ID，避免 `-k "100"` 子字符串误匹配 `1000` 图 slow 测试（参考 `docs/benchmarks/resnet-scripts.md:102`）。
 
 原始数据与日志：
@@ -293,9 +369,11 @@ CUDA_VISIBLE_DEVICES=0 python3 -m pytest benchmark/resnet/test_accuracy.py -k "r
 | 数据来源 | 路径 |
 |---|---|
 | LR phantom-cuda-100 | [`benchmark/lr/test_accuracy/lr_1d_phantom_cuda_100img.yml`](../benchmark/lr/test_accuracy/lr_1d_phantom_cuda_100img.yml) |
+| LR CIFAR-10 phantom-cuda-100 | [`benchmark/lr/test_accuracy_cifar10/lr_3072_cifar10_phantom_cuda_100img.yml`](../benchmark/lr/test_accuracy_cifar10/lr_3072_cifar10_phantom_cuda_100img.yml) |
 | LeNet phantom-cuda-100 | [`benchmark/lenet/test_accuracy/lenet_cifar10_phantom_cuda_100img.yml`](../benchmark/lenet/test_accuracy/lenet_cifar10_phantom_cuda_100img.yml) |
 | ResNet-20 phantom-cuda-100 | [`benchmark/resnet/test_accuracy/resnet20_cifar10_phantom_cuda_100img.yml`](../benchmark/resnet/test_accuracy/resnet20_cifar10_phantom_cuda_100img.yml) |
 | LR 运行日志 | [`testing/7.3_gpu_lr_accuracy.log`](7.3_gpu_lr_accuracy.log) |
+| LR CIFAR-10 运行日志 | [`testing/7.3_gpu_lr_cifar10_accuracy.log`](7.3_gpu_lr_cifar10_accuracy.log) |
 | ResNet-20 运行日志 | [`testing/7.3_gpu_resnet20_accuracy.log`](7.3_gpu_resnet20_accuracy.log) |
 
 ![7.3 GPU 加密/明文准确率](./figures_7.3_gpu.png)
@@ -327,11 +405,11 @@ LATENCY_NUM=1 pytest benchmark/resnet/test_latency.py -k "ant-cpu and resnet110"
 |---|---|---|---|---|
 | 1 | ResNet-20 | 2997.94 s | 976.8 s | 3.07× |
 | 2 | ResNet-32 | 4851.45 s | 1480.6 s | 3.28× |
-| 3 | ResNet-44 | 6657.36 s | 1990.4 s | 3.35× |
-| 4 | ResNet-56 | 8494.23 s | 2542.2 s | 3.34× |
+| 3 | ResNet-44 | 6657.36 s | 1990.4 s | 3.34× |
+| 4 | ResNet-56 | 8494.23 s | 2524.2 s | 3.37× |
 | 5 | ResNet-110 | 17056.50 s | 5097.0 s | 3.35× |
 
-> 数据来源：FHE-MP-CNN 来自 `testing/data 7.1.csv`；ANT-ACE 来自 `benchmark/resnet/test_latency/resnet*_ant_cpu_cpu_latency.csv`。加速比 = FHE-MP-CNN ÷ ANT-ACE。随模型规模增大，ANT-ACE 预编译与去除 Python 开销优势更显著，加速比从 3.07× 升至 3.35×。
+> 数据来源：FHE-MP-CNN 来自 `testing/data 7.1.csv`；ANT-ACE 来自 `benchmark/resnet/test_latency/resnet*_ant_cpu_cpu_latency.csv`。加速比 = FHE-MP-CNN ÷ ANT-ACE。随模型规模增大，ANT-ACE 预编译与去除 Python 开销优势更显著，加速比从 3.07× 升至 3.37×。
 
 ![7.4 ResNet 系列推理耗时](./figures_7.4_time.png)
 

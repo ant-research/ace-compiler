@@ -74,7 +74,10 @@ LENET_CIFAR10 = ModelSpec(
             "ckks": {"q0": 60, "sf": 56, "N": 65536, "icl": 17, "sbm": True},
         },
         "ant": {
-            "ckks": {"hw": 192, "q0": 60, "sf": 56, "sbm": True, "ts": True, "rtt": True},
+            # N=65536 aligns with the phantom recipe: at the compiler default
+            # (N=16384) the LeNet bootstrap chain loses too much precision and
+            # the decrypted logits collapse, flipping ~half the predictions.
+            "ckks": {"hw": 192, "q0": 60, "sf": 56, "N": 65536, "sbm": True, "ts": True, "rtt": True},
             "p2c": {"fp": True, "lib": "ant", "ts": True},
         },
     },

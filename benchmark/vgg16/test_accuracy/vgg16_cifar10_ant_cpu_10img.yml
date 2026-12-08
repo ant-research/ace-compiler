@@ -1,7 +1,6 @@
-fhe_correct: 9
-plaintext_correct: 9
-fhe_match_count: 9
-top1_accuracy: 0.9
+fhe_correct: 10
+fhe_match_count: 10
+fhe_mismatch: []
 num_images: 10
-fhe_mismatch:
-- 4
+plaintext_correct: 10
+top1_accuracy: 1.0

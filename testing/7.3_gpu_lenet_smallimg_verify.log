@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.0, pluggy-1.6.0 -- /opt/ace-env/bin/python3
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /work/ace-compiler-iiecas
+configfile: pytest.ini
+plugins: anyio-4.14.2, regressions-2.11.0, datadir-1.8.0, benchmark-5.2.3
+collecting ... collected 6 items / 3 deselected / 3 selected
+
+benchmark/lenet/test_accuracy.py::TestLeNetAccuracy::test_accuracy[phantom-cuda-1] [INFO] ace.fhe.backend.phantom: Library: using phantom for build...
+[INFO] ace.fhe.driver.driver: Loading relu_vr_data from file: /opt/ace-env/lib/python3.12/site-packages/ace/model/lenet/profiles/lenet_cifar10.json
+[INFO] ace.fhe.frontend.torch.torch_frontend: Traced successfully, Output shape: [1, 10]
+[INFO] ace.fhe.ir.frontends.torch.torch_trace: AIR IR exported successfully!
+[INFO] ace.fhe.backend.phantom: [phantom] option_args = ['-VEC:conv_parl:ssf', '-CKKS:N=65536:q0=60:sf=56:icl=17:sbm']
+[INFO] ace.fhe.driver.builder: [SUCCESS] PHANTOM-PHANTOM build succeeded.
+[INFO] ace.fhe.cache: [Cache] MISS: Compiled to /tmp/ace-compile-cache/lenet_cifar10-torch-phantom-cuda/shape_1x3x32x32_dtype_torch_float32/8805062bba9191e5_vr6955f39a2f2772cf/libphantom_cuda_668378.so
+[INFO] ace.runtime: [phantom] PhantomContext created (N=65536) [3.00s]
+[INFO] ace.runtime: [kms] PhantomContext received (N=65536)
+[INFO] ace.runtime: [kms] KeyMode::ONLINE — generating keys (sk, pk, rlk, rtk)...
+[INFO] ace.runtime: [kms] Keys generated [gen_keys=0.03s]
+[INFO] ace.runtime: [kms] bootstrap key prefetch (hoist) 0.000s
+
+  accuracy: top1=0.0000  fhe_correct=0/1  plain_correct=0/1  mismatch=none
+FAILED
+benchmark/lenet/test_accuracy.py::TestLeNetAccuracy::test_accuracy[phantom-cuda-10] 
+  accuracy: top1=0.7000  fhe_correct=7/10  plain_correct=7/10  mismatch=none
+FAILED
+benchmark/lenet/test_accuracy.py::TestLeNetAccuracy::test_accuracy[phantom-cuda-100] 
+  accuracy: top1=0.7000  fhe_correct=70/100  plain_correct=70/100  mismatch=none
+PASSED
+
+=================================== FAILURES ===================================
+_______________ TestLeNetAccuracy.test_accuracy[phantom-cuda-1] ________________
+benchmark/lenet/test_accuracy.py:81: in test_accuracy
+    data_regression.check(data, f"lenet_cifar10_{library}_{device}_{num_images}img")
+E   Failed: File not found in data directory, created:
+E   - /work/ace-compiler-iiecas/benchmark/lenet/test_accuracy/lenet_cifar10_phantom_cuda_1img.yml
+------------------------------ Captured log call -------------------------------
+DEBUG    ace.fhe.runtime.loader:loader.py:56 === Runtime Configuration ===
+Input Count: 1
+Output Count: 1
+
+CKKS Parameters:
+  Poly Degree: 65536
+  Mul Depth: 31
+  Rot Idxs: [-6144, -3360, -3136, -3072, -2880, -2400, -1920, -1568, -1440, -960, -720, -600, -480, -360, -240, -120, -90, -66, -65, -64, -63, -62, -34, -33, -32, -31, -30, -29, -28, -27, -26, -16, -15, -14, -13, -12, -2, -1, 0, 1, 2, 3, 4, 6, 8, 10, 12, 13, 14, 15, 16, 20, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 40, 42, 44, 48, 50, 52, 56, 60, 62, 63, 64, 65, 66, 68, 70, 72, 75, 76, 80, 84, 88, 92, 96, 100, 104, 108, 120, 140, 150, 168, 192, 196, 240, 280, 288, 300, 336, 384, 392, 420, 480, 500, 504, 560, 576, 588, 600, 672, 700, 720, 768, 784, 864, 900, 960, 980, 1000, 1024, 1056, 1152, 1176, 1200, 1248, 1344, 1372, 1440, 1500, 2000, 2048, 2352, 2500]
+
+Encode Schemes (1):
+  [0] x - Shape: [1,3,32,32]
+      Count: 1
+
+Decode Schemes (1):
+  [0] output - Shape: [1,10,1,1]
+      Count: 1
+
+INFO     ace.runtime:executor.py:51 [phantom] PhantomContext created (N=65536) [3.00s]
+INFO     ace.runtime:executor.py:51 [kms] PhantomContext received (N=65536)
+INFO     ace.runtime:executor.py:51 [kms] KeyMode::ONLINE — generating keys (sk, pk, rlk, rtk)...
+INFO     ace.runtime:executor.py:51 [kms] Keys generated [gen_keys=0.03s]
+DEBUG    ace.runtime:executor.py:51 [kms] key handles: sk=0x65e2dfb0 pk=0x44815e50 rlk=0x44816070 rtk=0x8f26c0c0
+DEBUG    ace.runtime:executor.py:51 [timing] init_bootstrap: total=6.55s | bts_ctor=0.00s prep_mod=5.23s rotkey=0.00s galgen=0.16s LT=1.15s
+INFO     ace.runtime:executor.py:51 [kms] bootstrap key prefetch (hoist) 0.000s
+DEBUG    ace.runtime:executor.py:51 [phantom] ckks_param: _provider=3, _poly_degree=65536, _sec_level=0, mul_depth=31, _first_mod_size=60, _scaling_mod_size=56, _num_q_parts=3, _num_rot_idx=134, _num_prime_parts=33
+DEBUG    ace.runtime:executor.py:51 [timing] FheContext init: total=9.58s | key_mgr=0.03s encoder=0.00s evaluator=0.00s galois_init=6.55s enc_mgr=0.00s
+_______________ TestLeNetAccuracy.test_accuracy[phantom-cuda-10] _______________
+benchmark/lenet/test_accuracy.py:81: in test_accuracy
+    data_regression.check(data, f"lenet_cifar10_{library}_{device}_{num_images}img")
+E   Failed: File not found in data directory, created:
+E   - /work/ace-compiler-iiecas/benchmark/lenet/test_accuracy/lenet_cifar10_phantom_cuda_10img.yml
+=========================== short test summary info ============================
+FAILED benchmark/lenet/test_accuracy.py::TestLeNetAccuracy::test_accuracy[phantom-cuda-1] - Failed: File not found in data directory, created:
+- /work/ace-compiler-iiecas/benchmark/lenet/test_accuracy/lenet_cifar10_phantom_cuda_1img.yml
+FAILED benchmark/lenet/test_accuracy.py::TestLeNetAccuracy::test_accuracy[phantom-cuda-10] - Failed: File not found in data directory, created:
+- /work/ace-compiler-iiecas/benchmark/lenet/test_accuracy/lenet_cifar10_phantom_cuda_10img.yml
+============ 2 failed, 1 passed, 3 deselected in 298.02s (0:04:58) =============

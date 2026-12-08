@@ -1,0 +1,263 @@
+[最终结果整理版] 按最终完成阶段整理；完整原始执行记录保存在同级 regenerate_release2_20261118_233045_original.tar.gz。
+[验收说明] 用户接受本次 max_abs_error=2.669581e-04；status=ACCEPTED 表示本次结果已接受，程序原有 atol/rtol 未修改。
+
+$ python3.10 examples/resnet20/resnet20.py --compile-only
+conv2d_lowering_timing: node=conv1_1 weight_shape=(16, 3, 3, 3) clear_input_shape=(1, 3, 32, 32) clear_output_shape=(1, 16, 32, 32) block_shape=(16384, 3072) estimated_entries=442368 diagonal_count=144 diagonalize_seconds=0.087 append_seconds=0.285
+conv2d_lowering_timing: node=conv1_4 weight_shape=(16, 16, 3, 3) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 16, 32, 32) block_shape=(16384, 16384) estimated_entries=2359296 diagonal_count=144 diagonalize_seconds=0.488 append_seconds=0.145
+conv2d_lowering_timing: node=conv2_6 weight_shape=(16, 16, 3, 3) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 16, 32, 32) block_shape=(16384, 16384) estimated_entries=2359296 diagonal_count=144 diagonalize_seconds=0.435 append_seconds=0.337
+conv2d_lowering_timing: node=conv1_9 weight_shape=(16, 16, 3, 3) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 16, 32, 32) block_shape=(16384, 16384) estimated_entries=2359296 diagonal_count=144 diagonalize_seconds=0.449 append_seconds=0.316
+conv2d_lowering_timing: node=conv2_11 weight_shape=(16, 16, 3, 3) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 16, 32, 32) block_shape=(16384, 16384) estimated_entries=2359296 diagonal_count=144 diagonalize_seconds=0.433 append_seconds=0.389
+conv2d_lowering_timing: node=conv1_14 weight_shape=(16, 16, 3, 3) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 16, 32, 32) block_shape=(16384, 16384) estimated_entries=2359296 diagonal_count=144 diagonalize_seconds=0.454 append_seconds=0.498
+conv2d_lowering_timing: node=conv2_16 weight_shape=(16, 16, 3, 3) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 16, 32, 32) block_shape=(16384, 16384) estimated_entries=2359296 diagonal_count=144 diagonalize_seconds=0.436 append_seconds=0.691
+conv2d_lowering_timing: node=conv1_20 weight_shape=(32, 16, 3, 3) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 32, 16, 16) block_shape=(8192, 16384) estimated_entries=1179648 diagonal_count=128 diagonalize_seconds=0.699 append_seconds=0.661
+conv2d_lowering_timing: node=conv2_22 weight_shape=(32, 32, 3, 3) clear_input_shape=(1, 32, 16, 16) clear_output_shape=(1, 32, 16, 16) block_shape=(8192, 8192) estimated_entries=2359296 diagonal_count=392 diagonalize_seconds=1.377 append_seconds=0.986
+conv2d_lowering_timing: node=0_23 weight_shape=(32, 16, 1, 1) clear_input_shape=(1, 16, 32, 32) clear_output_shape=(1, 32, 16, 16) block_shape=(8192, 16384) estimated_entries=131072 diagonal_count=32 diagonalize_seconds=0.081 append_seconds=0.994
+conv2d_lowering_timing: node=conv1_26 weight_shape=(32, 32, 3, 3) clear_input_shape=(1, 32, 16, 16) clear_output_shape=(1, 32, 16, 16) block_shape=(8192, 8192) estimated_entries=2359296 diagonal_count=392 diagonalize_seconds=1.439 append_seconds=1.220
+conv2d_lowering_timing: node=conv2_28 weight_shape=(32, 32, 3, 3) clear_input_shape=(1, 32, 16, 16) clear_output_shape=(1, 32, 16, 16) block_shape=(8192, 8192) estimated_entries=2359296 diagonal_count=392 diagonalize_seconds=1.384 append_seconds=1.407
+conv2d_lowering_timing: node=conv1_31 weight_shape=(32, 32, 3, 3) clear_input_shape=(1, 32, 16, 16) clear_output_shape=(1, 32, 16, 16) block_shape=(8192, 8192) estimated_entries=2359296 diagonal_count=392 diagonalize_seconds=1.383 append_seconds=1.568
+conv2d_lowering_timing: node=conv2_33 weight_shape=(32, 32, 3, 3) clear_input_shape=(1, 32, 16, 16) clear_output_shape=(1, 32, 16, 16) block_shape=(8192, 8192) estimated_entries=2359296 diagonal_count=392 diagonalize_seconds=1.409 append_seconds=1.769
+conv2d_lowering_timing: node=conv1_37 weight_shape=(64, 32, 3, 3) clear_input_shape=(1, 32, 16, 16) clear_output_shape=(1, 64, 8, 8) block_shape=(4096, 8192) estimated_entries=1179648 diagonal_count=324 diagonalize_seconds=3.011 append_seconds=1.858
+conv2d_lowering_timing: node=conv2_39 weight_shape=(64, 64, 3, 3) clear_input_shape=(1, 64, 8, 8) clear_output_shape=(1, 64, 8, 8) block_shape=(4096, 4096) estimated_entries=2359296 diagonal_count=900 diagonalize_seconds=5.978 append_seconds=2.616
+conv2d_lowering_timing: node=0_40 weight_shape=(64, 32, 1, 1) clear_input_shape=(1, 32, 16, 16) clear_output_shape=(1, 64, 8, 8) block_shape=(4096, 8192) estimated_entries=131072 diagonal_count=100 diagonalize_seconds=0.346 append_seconds=2.563
+conv2d_lowering_timing: node=conv1_43 weight_shape=(64, 64, 3, 3) clear_input_shape=(1, 64, 8, 8) clear_output_shape=(1, 64, 8, 8) block_shape=(4096, 4096) estimated_entries=2359296 diagonal_count=900 diagonalize_seconds=6.054 append_seconds=3.336
+conv2d_lowering_timing: node=conv2_45 weight_shape=(64, 64, 3, 3) clear_input_shape=(1, 64, 8, 8) clear_output_shape=(1, 64, 8, 8) block_shape=(4096, 4096) estimated_entries=2359296 diagonal_count=900 diagonalize_seconds=6.015 append_seconds=3.814
+conv2d_lowering_timing: node=conv1_48 weight_shape=(64, 64, 3, 3) clear_input_shape=(1, 64, 8, 8) clear_output_shape=(1, 64, 8, 8) block_shape=(4096, 4096) estimated_entries=2359296 diagonal_count=900 diagonalize_seconds=6.118 append_seconds=3.842
+conv2d_lowering_timing: node=conv2_50 weight_shape=(64, 64, 3, 3) clear_input_shape=(1, 64, 8, 8) clear_output_shape=(1, 64, 8, 8) block_shape=(4096, 4096) estimated_entries=2359296 diagonal_count=900 diagonalize_seconds=6.088 append_seconds=4.418
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=encode, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=rot, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=mulcp, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=addcc, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=addcp, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=mulcs, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=relin, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=mulcc, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+/home/B/caiming/fheacc-software-platform/soft/hekit/hekit/python/hekit/ckks_passes/planning_bootstrap.py:1980: RuntimeWarning: runtime op profile dnum fallback: provider=ant, logN=16, optype=addcs, requested_dnum=1, selected_dnum=3, profile=./hekit/python/hekit/runtime_data/runtime_op_profiles/ant_resnet20_runtime_ops.json
+  latency_ms = estimator.latency_ms(optype, level) * int(multiplier)
+[hekit] IIE hardware layout: CB_NUM=8 CORE_NUM=64 coefficients_per_line=8 parallelism=512
+[hekit] IIE param: LOG_N=16 LOG_COL=9 LOG_BATCHSIZE=7 batch_size=128
+compile_timing:
+  prepare: 0.020287s
+  fit: 0.767708s
+  plan_packing: 0.004711s
+  lower_to_ckks: 80.612194s
+  static_search: 0.000043s
+  r_search_rotate_decompose: 0.000011s
+  r_search: 0.000006s
+  hekit_ckks_pass: 270.242970s
+  emit_ace_json: 6.973968s
+  ace_ckks_pass_import: 0.005636s
+  final_bootstrap_lowering: 40.634857s
+  cost_evaluation: 0.221613s
+  search_stub: 0.000032s
+  preserve_programs: 0.000007s
+  codegen: 14938.486361s
+  debug_artifacts: 38.029295s
+  runtime_reference: 3.594972s
+  total: 15379.594696s
+model: resnet20
+input_shape: (1, 3, 32, 32)
+calibration_shape: (32, 3, 32, 32)
+sample_index: 0, label: 3 (cat)
+checkpoint: /home/B/caiming/fheacc-software-platform/soft/hekit/examples/resnet20/weights/resnet20_cifar10.pt
+logN: 16, slots: 32768
+ckks_nodes: 8665
+ckks_ir: /home/B/caiming/fheacc-software-platform/soft/hekit/hekit/hekit_ace_cases/resnet20/selected/program.hekit_ckks.json
+case_dir: /home/B/caiming/fheacc-software-platform/soft/hekit/hekit/hekit_ace_cases/resnet20/selected
+generated: /home/B/caiming/fheacc-software-platform/soft/hekit/hekit/hekit_ace_cases/resnet20/selected/generated.cc
+
+
+===== Continuation: resnet20.log =====
+
+$ python3 /tmp/resume_hekit_models.py resnet20
+Waiting for independent HEKit preparation; see resnet20.compile.log
+
+$ make -f /tmp/hekit_regeneration_staging.mk resume_stage TEST_NAME=resnet20 RELEASE_MODE=2 DNUM=1
+[hekit] validated layout: CB_NUM=8 CORE_NUM=64 PARALLELISM=512 LOG_COL=9 LOG_BATCHSIZE=7 batch_size=128
+[hekit] staged generated code and context in /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20
+STAGE_COMPLETE elapsed_seconds=5.60
+
+$ make gene_encr_dec TEST_NAME=resnet20 RELEASE_MODE=2 DNUM=1
+make[1]: 进入目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/golden”
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include encr.c generated.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o resnet20_enc.ace
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include -DHEKIT_REPORT_SCRIPT=\"/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/report_decrypt_result.py\" decr.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o resnet20_dec.ace
+mkdir -p ../bin
+cp -f resnet20_enc.ace ../bin/resnet20_enc.ace
+cp -f resnet20_dec.ace ../bin/resnet20_dec.ace
+make[1]: 离开目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/golden”
+STAGE_COMPLETE elapsed_seconds=5.30
+
+$ make hekit_refresh_input_cipher TEST_NAME=resnet20 RELEASE_MODE=2 DNUM=1
+STAGE_COMPLETE elapsed_seconds=9.98
+
+$ make gene_riscv TEST_NAME=resnet20 RELEASE_MODE=2 DNUM=1 OMP_NUM_THREADS=32
+rm -rf soft/clib/tests/tests/resnet20/golden/plain/
+rm -rf soft/clib/tests/tests/resnet20/golden/key/
+rm -rf soft/hekit/hekit/hekit_ace_cases/resnet20/
+make[1]: 进入目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests”
+src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/resnet20/resnet20.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o xuantie-lib/lib/clib/vtimer.o xuantie-lib/lib/clib/uart.o xuantie-lib/lib/clib/intc.o xuantie-lib/lib/clib/fputc.o xuantie-lib/lib/newlib_wrap/printf.o xuantie-lib/lib/newlib_wrap/vasprintf.o xuantie-lib/lib/newlib_wrap/__thead_printf.o xuantie-lib/lib/crt0.o
+rm -rf src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/resnet20/resnet20.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o xuantie-lib/lib/clib/vtimer.o xuantie-lib/lib/clib/uart.o xuantie-lib/lib/clib/intc.o xuantie-lib/lib/clib/fputc.o xuantie-lib/lib/newlib_wrap/printf.o xuantie-lib/lib/newlib_wrap/vasprintf.o xuantie-lib/lib/newlib_wrap/__thead_printf.o xuantie-lib/lib/crt0.o tests/resnet20/bin/resnet20_gm
+make[2]: 进入目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests”
+src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/resnet20/resnet20.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o
+mkdir -p tests/resnet20/bin
+mkdir -p tests/resnet20/data
+mkdir -p tests/resnet20/nttw/ntt
+mkdir -p tests/resnet20/nttw/intt
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/clib_profile.cc -o src/clib_profile.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/define.cc -o src/define.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/evk_map.cc -o src/evk_map.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/poly_op.cc -o src/poly_op.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/cipher_op.cc -o src/cipher_op.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/cipher2_api.cc -o src/cipher2_api.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/rf_live_log.cc -o src/rf_live_log.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/hekit_bootstrap.cc -o src/hekit_bootstrap.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/hardware_image_writer.cc -o src/hardware_image_writer.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/bootstrap.cc -o src/bootstrap.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/memsystem.cc -o src/memsystem.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/dnum.cc -o src/dnum.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/pcmv.cc -o src/pcmv.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/config.cc -o src/config.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/encode.cc -o src/encode.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/assem.cc -o src/assem.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c tests/resnet20/resnet20.cc -o tests/resnet20/resnet20.o
+tests/resnet20/resnet20.cc: In function ‘int main(int, char**)’:
+tests/resnet20/resnet20.cc:909:5: 附注：variable tracking size limit exceeded with ‘-fvar-tracking-assignments’, retrying without
+  909 | int main(int argc, char** argv) {
+      |     ^~~~
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/common.cc -o src/golden/common.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/autom.cc -o src/golden/autom.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/crb.cc -o src/golden/crb.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/ntt.cc -o src/golden/ntt.o
+g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/resnet20/resnet20.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o -Itests/resnet20/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -o tests/resnet20/bin/resnet20_gm
+rm -f src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/resnet20/resnet20.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o
+bash -c 'ulimit -s 32768 -n 65535 && OMP_NUM_THREADS=32 ./tests/resnet20/bin/resnet20_gm resnet20'
+[Info:] benchmark name is : resnet20
+------------- params --------------
+-- N : 65536
+-- col : 512
+-- batchsize : 128
+-- L : 58
+-- K : 60
+-- CB NUM : 8
+-----------------------------------
+[Info:] IIE DS scaleup q0=130809857 q1=132120577 delta0=1125148641920990.4 integer=15
+[INFO:] complete main graph compute
+[INFO:] complete traceToInst.py
+Wrote mb_instr.hex/.depth and 8 CB hex/.depth files to './'
+[INFO:] complete transInstrToAccFormat.py
+trace contract audit: ./instr_trace.txt
+  ops=35558675 rf_bank_num=3 poly_len=128 strict=False liveness=False
+  summary: errors=0 warns=0 -> PASS
+[scan] mb: 2,652,283 instructions
+[scan] cb4: 370,086 instructions
+[scan] cb5: 370,086 instructions
+[scan] cb0: 431,767 instructions
+[scan] cb1: 431,767 instructions
+[scan] cb2: 431,767 instructions
+[scan] cb3: 431,767 instructions
+[scan] cb6: 370,086 instructions
+[scan] cb7: 370,086 instructions
+[scan] mb: 5,366,247 instructions
+[scan] cb4: 740,172 instructions
+[scan] cb5: 740,172 instructions
+[scan] cb0: 863,534 instructions
+[scan] cb1: 863,534 instructions
+[scan] cb2: 863,534 instructions
+[scan] cb3: 863,534 instructions
+[scan] cb6: 740,172 instructions
+[scan] cb7: 740,172 instructions
+[scan] mb: 8,141,892 instructions
+[scan] cb4: 1,110,258 instructions
+[scan] cb5: 1,110,258 instructions
+[scan] cb0: 1,295,301 instructions
+[scan] cb1: 1,295,301 instructions
+[scan] cb2: 1,295,301 instructions
+[scan] cb3: 1,295,301 instructions
+[scan] cb6: 1,110,258 instructions
+[scan] cb7: 1,110,258 instructions
+[sync] checked 10,000 ordered stages
+[scan] mb: 10,855,856 instructions
+[scan] cb4: 1,480,344 instructions
+[scan] cb5: 1,480,344 instructions
+[scan] cb0: 1,727,068 instructions
+[scan] cb1: 1,727,068 instructions
+[scan] cb7: 1,418,663 instructions
+[scan] cb2: 1,727,068 instructions
+[scan] cb3: 1,727,068 instructions
+[scan] cb6: 1,480,344 instructions
+[scan] mb: 13,569,820 instructions
+[scan] cb4: 1,912,111 instructions
+[scan] cb5: 1,912,111 instructions
+[scan] cb0: 2,158,835 instructions
+[scan] cb1: 2,158,835 instructions
+[scan] cb7: 1,727,068 instructions
+[scan] cb2: 2,158,835 instructions
+[scan] cb3: 2,158,835 instructions
+[scan] cb6: 1,788,749 instructions
+[scan] mb: 16,283,784 instructions
+[scan] cb0: finished 2,543,881 instructions
+[scan] cb1: finished 2,534,593 instructions
+[scan] cb2: finished 2,463,345 instructions
+[scan] cb3: finished 2,452,185 instructions
+[scan] cb4: 2,286,368 instructions
+[scan] cb4: finished 2,286,368 instructions
+[scan] cb5: finished 2,271,248 instructions
+[scan] cb6: finished 2,002,789 instructions
+[scan] cb7: finished 1,994,653 instructions
+[scan] mb: finished 17,009,622 instructions
+Hardware sync audit: PASS
+  mb: 17,009,622 instructions; depth=17009622; END=1; binary=129.773 MiB; 256-bit padding=2 words
+  cb0: 2,543,881 instructions; depth=2543881; END=1; binary=19.408 MiB; 256-bit padding=3 words
+  cb1: 2,534,593 instructions; depth=2534593; END=1; binary=19.337 MiB; 256-bit padding=3 words
+  cb2: 2,463,345 instructions; depth=2463345; END=1; binary=18.794 MiB; 256-bit padding=3 words
+  cb3: 2,452,185 instructions; depth=2452185; END=1; binary=18.709 MiB; 256-bit padding=3 words
+  cb4: 2,286,368 instructions; depth=2286368; END=1; binary=17.444 MiB; 256-bit padding=0 words
+  cb5: 2,271,248 instructions; depth=2271248; END=1; binary=17.328 MiB; 256-bit padding=0 words
+  cb6: 2,002,789 instructions; depth=2002789; END=1; binary=15.280 MiB; 256-bit padding=3 words
+  cb7: 1,994,653 instructions; depth=1994653; END=1; binary=15.218 MiB; 256-bit padding=3 words
+  Ordered MB stages: {'CRB': 7989, 'RESCALE': 9800}
+  Issue counts: {}
+  Loader capacity NOT verified; provide --instr-capacity-mib for the actual deployment.
+  Static handshake checks only: no proof of FPGA progress, DMA completeness, link health, numerical correctness, or deployed RTL compatibility.
+  JSON: ../sync_report.json
+Finished splitting 64 NTT files and 64 INTT files into merged CB outputs under /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/nttw/ntt_intt_merged using /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/include/param.hh (CB_NUM=8, L=58, K=60, NTT depth=138, INTT depth=138, INTT offset multiplier=1, log=/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/nttw/ntt_intt_merged/transNttWinFormat.log)
+work dictory is /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/data
+ntt_trace trans end
+[INFO:] complete transNttTraeFormat.py
+✅ [GOLDEN MODEL] Finished processing benchmark: resnet20
+make[2]: 离开目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests”
+make[1]: 离开目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests”
+make decrypt
+make[1]: 进入目录“/home/B/caiming/fheacc-software-platform”
+[decrypt] DeMont applied: R=2^34, Q limbs=4, components=2
+[decrypt] result_path=soft/clib/tests/tests/resnet20/data/tmp_result.json
+output: decrypted=[-1.4297606, -2.715252, -1.0604813, 10.983244, -3.7741358, 8.0018032, -0.24189734, -2.8607484, ...] len=32768
+output: expected_name=output
+output: expected=[-1.4295774, -2.7152789, -1.0602143, 10.983113, -3.7743036, 8.0016702, -0.24204125, -2.8604855, ...] len=10
+output: compared_prefix_len=10, decrypted_len=32768
+output: max_abs_error=2.669581e-04, max_rel_error=5.945593e-04, atol=1.000e-04, rtol=1.000e-04, status=ACCEPTED
+make[1]: 离开目录“/home/B/caiming/fheacc-software-platform”
+make[1]: 进入目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/golden”
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include -DHEKIT_REPORT_SCRIPT=\"/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/report_decrypt_result.py\" /tmp/hekit-runtime-decoder-8m8h9t7v/decr.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/runtime/bin/decrypt
+make[1]: 离开目录“/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/golden”
+HEKit FPGA runtime exported: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/runtime
+
+===== Runtime input export verification =====
+$ make encrypt
+python3 bin/runtime_tool.py encrypt --input-dir "input" --output-dir "encrypted"
+Encrypted inputs and HBM patches: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/runtime/encrypted
+
+$ make install-input
+python3 bin/runtime_tool.py install-input --backend "fpga" --input-dir "encrypted" --data-dir "../data"
+FPGA input files exported: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/resnet20/data/input_init_mem_depth.hex
+
+PASS: runtime defaults, retained inputs, input payloads/descriptors, and full-image SHA256 preservation.
+
+[final result] generation=OK; runtime_input_export=OK; numerical_result=ACCEPTED

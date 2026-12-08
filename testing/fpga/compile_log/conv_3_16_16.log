@@ -1,0 +1,175 @@
+[最终结果整理版] 按最终完成阶段整理；完整原始执行记录保存在同级 regenerate_release2_20261118_233045_original.tar.gz。
+
+$ make soft TEST_NAME=conv_3_16_16 RELEASE_MODE=2 DNUM=1
+[hekit] compiling conv_3_16_16 with provider iie
+case: conv_3_16_16; inputs=[(1, 3, 16, 16)]; output=(1, 16, 14, 14)
+[hekit] IIE hardware layout: CB_NUM=8 CORE_NUM=64 coefficients_per_line=8 parallelism=512
+[hekit] IIE param: LOG_N=16 LOG_COL=9 LOG_BATCHSIZE=7 batch_size=128
+case_dir: /home/B/caiming/fheacc-software-platform/soft/hekit/hekit/hekit_ace_cases/conv_3_16_16/selected
+generated: /home/B/caiming/fheacc-software-platform/soft/hekit/hekit/hekit_ace_cases/conv_3_16_16/selected/generated.cc
+[hekit] validated layout: CB_NUM=8 CORE_NUM=64 PARALLELISM=512 LOG_COL=9 LOG_BATCHSIZE=7 batch_size=128
+[hekit] staged generated code and context in /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include encr.c generated.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o conv_3_16_16_enc.ace
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include -DHEKIT_REPORT_SCRIPT=\"/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/report_decrypt_result.py\" decr.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o conv_3_16_16_dec.ace
+mkdir -p ../bin
+cp -f conv_3_16_16_enc.ace ../bin/conv_3_16_16_enc.ace
+cp -f conv_3_16_16_dec.ace ../bin/conv_3_16_16_dec.ace
+rm -rf soft/clib/tests/tests/conv_3_16_16/golden/plain/
+rm -rf soft/clib/tests/tests/conv_3_16_16/golden/key/
+rm -rf soft/hekit/hekit/hekit_ace_cases/conv_3_16_16/
+src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/conv_3_16_16/conv_3_16_16.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o xuantie-lib/lib/clib/vtimer.o xuantie-lib/lib/clib/uart.o xuantie-lib/lib/clib/intc.o xuantie-lib/lib/clib/fputc.o xuantie-lib/lib/newlib_wrap/printf.o xuantie-lib/lib/newlib_wrap/vasprintf.o xuantie-lib/lib/newlib_wrap/__thead_printf.o xuantie-lib/lib/crt0.o
+rm -rf src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/conv_3_16_16/conv_3_16_16.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o xuantie-lib/lib/clib/vtimer.o xuantie-lib/lib/clib/uart.o xuantie-lib/lib/clib/intc.o xuantie-lib/lib/clib/fputc.o xuantie-lib/lib/newlib_wrap/printf.o xuantie-lib/lib/newlib_wrap/vasprintf.o xuantie-lib/lib/newlib_wrap/__thead_printf.o xuantie-lib/lib/crt0.o tests/conv_3_16_16/bin/conv_3_16_16_gm
+src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/conv_3_16_16/conv_3_16_16.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o
+mkdir -p tests/conv_3_16_16/bin
+mkdir -p tests/conv_3_16_16/data
+mkdir -p tests/conv_3_16_16/nttw/ntt
+mkdir -p tests/conv_3_16_16/nttw/intt
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "clib_profile.cc" --source "src/clib_profile.cc" --target "src/clib_profile.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/clib_profile.cc -o src/clib_profile.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "define.cc" --source "src/define.cc" --target "src/define.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/define.cc -o src/define.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "evk_map.cc" --source "src/evk_map.cc" --target "src/evk_map.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/evk_map.cc -o src/evk_map.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "poly_op.cc" --source "src/poly_op.cc" --target "src/poly_op.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/poly_op.cc -o src/poly_op.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "cipher_op.cc" --source "src/cipher_op.cc" --target "src/cipher_op.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/cipher_op.cc -o src/cipher_op.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "cipher2_api.cc" --source "src/cipher2_api.cc" --target "src/cipher2_api.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/cipher2_api.cc -o src/cipher2_api.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "rf_live_log.cc" --source "src/rf_live_log.cc" --target "src/rf_live_log.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/rf_live_log.cc -o src/rf_live_log.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "hekit_bootstrap.cc" --source "src/hekit_bootstrap.cc" --target "src/hekit_bootstrap.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/hekit_bootstrap.cc -o src/hekit_bootstrap.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "hardware_image_writer.cc" --source "src/hardware_image_writer.cc" --target "src/hardware_image_writer.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/hardware_image_writer.cc -o src/hardware_image_writer.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "bootstrap.cc" --source "src/bootstrap.cc" --target "src/bootstrap.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/bootstrap.cc -o src/bootstrap.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "memsystem.cc" --source "src/memsystem.cc" --target "src/memsystem.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/memsystem.cc -o src/memsystem.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "dnum.cc" --source "src/dnum.cc" --target "src/dnum.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/dnum.cc -o src/dnum.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "pcmv.cc" --source "src/pcmv.cc" --target "src/pcmv.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/pcmv.cc -o src/pcmv.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "config.cc" --source "src/config.cc" --target "src/config.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/config.cc -o src/config.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "encode.cc" --source "src/encode.cc" --target "src/encode.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/encode.cc -o src/encode.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "assem.cc" --source "src/assem.cc" --target "src/assem.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/assem.cc -o src/assem.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "conv_3_16_16.cc" --source "tests/conv_3_16_16/conv_3_16_16.cc" --target "tests/conv_3_16_16/conv_3_16_16.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c tests/conv_3_16_16/conv_3_16_16.cc -o tests/conv_3_16_16/conv_3_16_16.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "common.cc" --source "src/golden/common.cc" --target "src/golden/common.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/common.cc -o src/golden/common.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "autom.cc" --source "src/golden/autom.cc" --target "src/golden/autom.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/autom.cc -o src/golden/autom.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "crb.cc" --source "src/golden/crb.cc" --target "src/golden/crb.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/crb.cc -o src/golden/crb.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "compile" --name "ntt.cc" --source "src/golden/ntt.cc" --target "src/golden/ntt.o" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -c src/golden/ntt.cc -o src/golden/ntt.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "link" --name "golden_link" --target "tests/conv_3_16_16/bin/conv_3_16_16_gm" -- g++ -DGOLDENMODLE -DRELEASE -g -std=c++17 -O3 -march=native -fopenmp -DMONT src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/conv_3_16_16/conv_3_16_16.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o -Itests/conv_3_16_16/include -Iinclude -Ixuantie-lib -Ixuantie-lib/lib -Ixuantie-lib/lib/clib -Ixuantie-lib/lib/newlib_wrap -o tests/conv_3_16_16/bin/conv_3_16_16_gm
+rm -f src/clib_profile.o src/define.o src/evk_map.o src/poly_op.o src/cipher_op.o src/cipher2_api.o src/rf_live_log.o src/hekit_bootstrap.o src/hardware_image_writer.o src/bootstrap.o src/memsystem.o src/dnum.o src/pcmv.o src/config.o src/encode.o src/assem.o tests/conv_3_16_16/conv_3_16_16.o src/golden/common.o src/golden/autom.o src/golden/crb.o src/golden/ntt.o
+python3 "/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/buildTiming.py" run --record-dir "/tmp/fheacc-make-soft.9ENB30" --kind "runtime" --name "golden_main" --target "tests/conv_3_16_16/bin/conv_3_16_16_gm" -- bash -c 'ulimit -s 32768 -n 65535 && OMP_NUM_THREADS=1 ./tests/conv_3_16_16/bin/conv_3_16_16_gm conv_3_16_16'
+[Info:] benchmark name is : conv_3_16_16
+------------- params --------------
+-- N : 65536
+-- col : 512
+-- batchsize : 128
+-- L : 4
+-- K : 5
+-- CB NUM : 8
+-----------------------------------
+[INFO:] complete main graph compute
+[INFO:] complete traceToInst.py
+Wrote mb_instr.hex/.depth and 8 CB hex/.depth files to './'
+[INFO:] complete transInstrToAccFormat.py
+trace contract audit: ./instr_trace.txt
+  ops=25586 rf_bank_num=3 poly_len=128 strict=False liveness=False
+  summary: errors=0 warns=0 -> PASS
+[scan] cb0: finished 4,679 instructions
+[scan] cb1: finished 4,679 instructions
+[scan] cb2: finished 4,649 instructions
+[scan] cb3: finished 4,631 instructions
+[scan] cb4: finished 436 instructions
+[scan] cb5: finished 124 instructions
+[scan] cb6: finished 124 instructions
+[scan] cb7: finished 124 instructions
+[scan] mb: finished 6,149 instructions
+Hardware sync audit: PASS
+  mb: 6,149 instructions; depth=6149; END=1; binary=0.047 MiB; 256-bit padding=3 words
+  cb0: 4,679 instructions; depth=4679; END=1; binary=0.036 MiB; 256-bit padding=1 words
+  cb1: 4,679 instructions; depth=4679; END=1; binary=0.036 MiB; 256-bit padding=1 words
+  cb2: 4,649 instructions; depth=4649; END=1; binary=0.035 MiB; 256-bit padding=3 words
+  cb3: 4,631 instructions; depth=4631; END=1; binary=0.035 MiB; 256-bit padding=1 words
+  cb4: 436 instructions; depth=436; END=1; binary=0.003 MiB; 256-bit padding=0 words
+  cb5: 124 instructions; depth=124; END=1; binary=0.001 MiB; 256-bit padding=0 words
+  cb6: 124 instructions; depth=124; END=1; binary=0.001 MiB; 256-bit padding=0 words
+  cb7: 124 instructions; depth=124; END=1; binary=0.001 MiB; 256-bit padding=0 words
+  Ordered MB stages: {'CRB': 78, 'RESCALE': 4}
+  Issue counts: {}
+  Loader capacity NOT verified; provide --instr-capacity-mib for the actual deployment.
+  Static handshake checks only: no proof of FPGA progress, DMA completeness, link health, numerical correctness, or deployed RTL compatibility.
+  JSON: ../sync_report.json
+Finished splitting 64 NTT files and 64 INTT files into merged CB outputs under /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/nttw/ntt_intt_merged using /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/include/param.hh (CB_NUM=8, L=4, K=5, NTT depth=138, INTT depth=138, INTT offset multiplier=1, log=/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/nttw/ntt_intt_merged/transNttWinFormat.log)
+work dictory is /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/data
+ntt_trace trans end
+[INFO:] complete transNttTraeFormat.py
+✅ [GOLDEN MODEL] Finished processing benchmark: conv_3_16_16
+make decrypt
+[decrypt] DeMont applied: R=2^34, Q limbs=2, components=2
+[decrypt] result_path=soft/clib/tests/tests/conv_3_16_16/data/tmp_result.json
+output: decrypted=[-0.83545619, 1.0183716, -0.28124839, 0.229974, 0.4555933, 0.079702736, -0.67027341, 0.93147955, ...] len=32768
+output: expected_name=output
+output: expected=[-0.83545619, 1.0183716, -0.28124839, 0.229974, 0.4555933, 0.079702736, -0.67027341, 0.93147955, ...] len=3136
+output: convolution_layout_cropped=True, logical_len=3136
+output: max_abs_error=4.350054e-11, max_rel_error=1.164150e-08, atol=1.000e-04, rtol=1.000e-04, status=OK
+rm -rf soft/clib/tests/tests/conv_3_16_16/plain/
+rm -rf soft/clib/tests/tests/conv_3_16_16/key/
+cc -g -O0 -fopenmp -DRTLIB_SUPPORT_LINUX -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/include/ant -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/fhe-cmplr/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/air-infra/include -I/home/B/caiming/fheacc-software-platform/soft/hekit/ace-compiler/ace-compiler/nn-addon/include -DHEKIT_REPORT_SCRIPT=\"/home/B/caiming/fheacc-software-platform/soft/clib/tests/scripts/report_decrypt_result.py\" /tmp/hekit-runtime-decoder-dc6axkgi/decr.c -L/home/B/caiming/fheacc-software-platform/soft/hekit/ace_cmplr/rtlib/lib -lFHErt_ant -lFHErt_common -lgmp -lm -fopenmp -o /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/runtime/bin/decrypt
+HEKit FPGA runtime exported: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/runtime
+
+========== make soft timing breakdown ==========
+benchmark=conv_3_16_16 release_mode=2 LOG_N=16 N=65536 L=4 K=5
+Root pipeline (stages are contained in total):
+  geneC                             25.40 s
+  gene_encr_dec                     0.503 s
+  hekit_refresh_input_cipher        0.393 s
+  gene_riscv                     1m 53.82s
+  runtime                           0.303 s
+Compilation and link:
+  wall span                     1m 16.43s
+  compile task wall sum         1m 14.87s
+  compile user CPU              1m 11.07s
+  compile system CPU                3.60 s
+  peak child RSS                   513.1 MiB
+  link task wall sum               0.185 s
+  Slowest translation units:
+      15.693 s  src/cipher2_api.cc
+      13.796 s  src/bootstrap.cc
+      11.147 s  src/clib_profile.cc
+       5.490 s  src/hekit_bootstrap.cc
+       3.428 s  src/dnum.cc
+       3.219 s  src/hardware_image_writer.cc
+       3.091 s  src/golden/crb.cc
+       2.529 s  src/config.cc
+       2.198 s  tests/conv_3_16_16/conv_3_16_16.cc
+       1.988 s  src/golden/ntt.cc
+Model runtime:
+  golden_main                       34.59 s
+Python post-processing:
+  traceToInst                       0.142 s
+  transInstrToAccFormat             0.092 s
+  check_trace_contract              0.116 s
+  check_hardware_sync               0.142 s
+  transNttWinFormat                 0.213 s
+  transNttTraceFormat               0.053 s
+Total (not added to the nested stages above):
+  make_soft                      2m 20.76s
+Result: SUCCESS
+TSV: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/data/make_soft_timing.tsv
+================================================
+
+========== accelerator cycle profile ==========
+profile=/home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/data/clib_profile.md
+[accelerator cycle summary]
+
+category device total_cycles total_exe_cycles total_mem_cycles total_sync_cycles total_crb_cycles
+0 CB0 1034388 389584 317124 327680 0
+0 CB1 1034388 389584 317124 327680 0
+0 CB2 1031874 387994 316200 327680 0
+0 CB3 1030730 386850 316200 327680 0
+0 CB4 288680 113048 7696 167936 0
+0 CB5 8192 0 0 8192 0
+0 CB6 8192 0 0 8192 0
+0 CB7 8192 0 0 8192 0
+0 MB 23929102 0 0 8192 23920910
+
+================================================
+
+$ make encrypt
+python3 bin/runtime_tool.py encrypt --input-dir "input" --output-dir "encrypted"
+Encrypted inputs and HBM patches: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/runtime/encrypted
+
+$ make install-input
+python3 bin/runtime_tool.py install-input --backend "fpga" --input-dir "encrypted" --data-dir "../data"
+FPGA input files exported: /home/B/caiming/fheacc-software-platform/soft/clib/tests/tests/conv_3_16_16/data/input_init_mem_depth.hex
+
+[final result] generation=OK; runtime_input_export=OK; numerical_result=OK

@@ -1,0 +1,368 @@
+
+[19/27] mul_32_cp
+
+[2026-11-29T17:48:27+08:00] make run FILE=mul_32_cp MODE=hw
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/bram.o srcs/bram.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/cb_data.o srcs/cb_data.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/dev.o srcs/dev.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/hbm_pipeline.o srcs/hbm_pipeline.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/init_data.o srcs/init_data.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/interactive.o srcs/interactive.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/main_backup.o srcs/main_backup.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/main.o srcs/main.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/mb2_init.o srcs/mb2_init.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/mb2_status.o srcs/mb2_status.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/mb_init.o srcs/mb_init.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/mb_status.o srcs/mb_status.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/test_verify.o srcs/test_verify.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/timeutils.o srcs/timeutils.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/utils/dma_read_from_device.o srcs/utils/dma_read_from_device.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/utils/dma_utils.o srcs/utils/dma_utils.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/utils/dma_write_to_device.o srcs/utils/dma_write_to_device.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -Iinclude -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\"" -o ./build/objects/srcs/utils/misc.o srcs/utils/misc.c -MMD -MP -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -Wall -std=c99 -Werror -g -pthread -DTEST_NAME="\"mul_32_cp\"" -DDATASET_DIR="\"./init_data/ckks_64core_N16/mul_32_cp\""  -o main build/objects/srcs/bram.o build/objects/srcs/cb_data.o build/objects/srcs/dev.o build/objects/srcs/hbm_pipeline.o build/objects/srcs/init_data.o build/objects/srcs/interactive.o build/objects/srcs/main_backup.o build/objects/srcs/main.o build/objects/srcs/mb2_init.o build/objects/srcs/mb2_status.o build/objects/srcs/mb_init.o build/objects/srcs/mb_status.o build/objects/srcs/test_verify.o build/objects/srcs/timeutils.o build/objects/srcs/utils/dma_read_from_device.o build/objects/srcs/utils/dma_utils.o build/objects/srcs/utils/dma_write_to_device.o build/objects/srcs/utils/misc.o -pthread
+[OK] mb_check_instr_depth_vs_hw: 指令深度均在硬件容量内(每CB<=0x1000000, mb<=0x8000000 条)
+选择模式: 1) 一键执行全部  2) 分步执行  3) 验证初始化+执行后续  4) CNT计算时间测试  5) 仅计算不校验  6) STORE全量回读debug (默认 2): [交互] 一键执行: Step1 INIT_DATA -> Step2 INIT_DDR -> Step3 INIT_INSTR -> Step4 CAL_START -> Step6 CHECK_COMPUTE_END_INFINITE
+------------------
+Start RUN_INIT_DATA
+[INFO] HBM 传输内容较多，明细已改为写入: build/init_data_transfer.log
+[INFO] 初始化期间终端不再逐笔刷屏，将按 core/CB 显示进度。
+[INFO] 如需实时查看全部明细，请在另一个终端执行: tail -f build/init_data_transfer.log
+[Info] mb_status.mb_start_trans_cb_data!
+[WARN] 未找到对应 CB 5 的初始化数据长度文件: ./init_data/ckks_64core_N16/mul_32_cp/data/cb5_init_mem_depth.hex，跳过该 CB 的数据传输
+[WARN] 未找到对应 CB 6 的初始化数据长度文件: ./init_data/ckks_64core_N16/mul_32_cp/data/cb6_init_mem_depth.hex，跳过该 CB 的数据传输
+[WARN] 未找到对应 CB 7 的初始化数据长度文件: ./init_data/ckks_64core_N16/mul_32_cp/data/cb7_init_mem_depth.hex，跳过该 CB 的数据传输
+[INFO] 本测例启用 CB: 0 1 2 3 4；跳过 CB: 5 6 7
+[INFO] HBM 初始化发送顺序: core→wave→cb 固定page0（master 式）
+[INFO] HBM core 流式数据源: bin=0 hex=5 skipped=3（bin优先，hex回退）
+[INFO] HBM 双缓冲解析流水已启用（主线程独占 DMA）
+[INFO:] cb_id:0, len:1380, addr:6000000, flag:1, page_addr:20600000013800
+[INFO:] cb_id:1, len:1380, addr:6000000, flag:1, page_addr:20600000013801
+[INFO:] cb_id:2, len:1380, addr:6000000, flag:1, page_addr:20600000013802
+[INFO:] cb_id:3, len:1380, addr:6000000, flag:1, page_addr:20600000013803
+[INFO:] cb_id:4, len:1200, addr:6000000, flag:1, page_addr:20600000012004
+[INFO][HBM进度] core 1/64 已完成，累计 0.1 秒
+[INFO][HBM进度] core 2/64 已完成，累计 0.1 秒
+[INFO][HBM进度] core 3/64 已完成，累计 0.2 秒
+[INFO][HBM进度] core 4/64 已完成，累计 0.3 秒
+[INFO][HBM进度] core 5/64 已完成，累计 0.3 秒
+[INFO][HBM进度] core 6/64 已完成，累计 0.4 秒
+[INFO][HBM进度] core 7/64 已完成，累计 0.4 秒
+[INFO][HBM进度] core 8/64 已完成，累计 0.5 秒
+[INFO][HBM进度] core 9/64 已完成，累计 0.6 秒
+[INFO][HBM进度] core 10/64 已完成，累计 0.6 秒
+[INFO][HBM进度] core 11/64 已完成，累计 0.7 秒
+[INFO][HBM进度] core 12/64 已完成，累计 0.8 秒
+[INFO][HBM进度] core 13/64 已完成，累计 0.8 秒
+[INFO][HBM进度] core 14/64 已完成，累计 0.9 秒
+[INFO][HBM进度] core 15/64 已完成，累计 0.9 秒
+[INFO][HBM进度] core 16/64 已完成，累计 1.0 秒
+[INFO][HBM进度] core 17/64 已完成，累计 1.1 秒
+[INFO][HBM进度] core 18/64 已完成，累计 1.1 秒
+[INFO][HBM进度] core 19/64 已完成，累计 1.2 秒
+[INFO][HBM进度] core 20/64 已完成，累计 1.3 秒
+[INFO][HBM进度] core 21/64 已完成，累计 1.3 秒
+[INFO][HBM进度] core 22/64 已完成，累计 1.4 秒
+[INFO][HBM进度] core 23/64 已完成，累计 1.4 秒
+[INFO][HBM进度] core 24/64 已完成，累计 1.5 秒
+[INFO][HBM进度] core 25/64 已完成，累计 1.5 秒
+[INFO][HBM进度] core 26/64 已完成，累计 1.6 秒
+[INFO][HBM进度] core 27/64 已完成，累计 1.6 秒
+[INFO][HBM进度] core 28/64 已完成，累计 1.7 秒
+[INFO][HBM进度] core 29/64 已完成，累计 1.8 秒
+[INFO][HBM进度] core 30/64 已完成，累计 1.8 秒
+[INFO][HBM进度] core 31/64 已完成，累计 1.9 秒
+[INFO][HBM进度] core 32/64 已完成，累计 2.0 秒
+[INFO][HBM进度] core 33/64 已完成，累计 2.0 秒
+[INFO][HBM进度] core 34/64 已完成，累计 2.1 秒
+[INFO][HBM进度] core 35/64 已完成，累计 2.2 秒
+[INFO][HBM进度] core 36/64 已完成，累计 2.2 秒
+[INFO][HBM进度] core 37/64 已完成，累计 2.3 秒
+[INFO][HBM进度] core 38/64 已完成，累计 2.4 秒
+[INFO][HBM进度] core 39/64 已完成，累计 2.4 秒
+[INFO][HBM进度] core 40/64 已完成，累计 2.5 秒
+[INFO][HBM进度] core 41/64 已完成，累计 2.5 秒
+[INFO][HBM进度] core 42/64 已完成，累计 2.6 秒
+[INFO][HBM进度] core 43/64 已完成，累计 2.7 秒
+[INFO][HBM进度] core 44/64 已完成，累计 2.7 秒
+[INFO][HBM进度] core 45/64 已完成，累计 2.8 秒
+[INFO][HBM进度] core 46/64 已完成，累计 2.9 秒
+[INFO][HBM进度] core 47/64 已完成，累计 2.9 秒
+[INFO][HBM进度] core 48/64 已完成，累计 3.0 秒
+[INFO][HBM进度] core 49/64 已完成，累计 3.1 秒
+[INFO][HBM进度] core 50/64 已完成，累计 3.1 秒
+[INFO][HBM进度] core 51/64 已完成，累计 3.2 秒
+[INFO][HBM进度] core 52/64 已完成，累计 3.2 秒
+[INFO][HBM进度] core 53/64 已完成，累计 3.3 秒
+[INFO][HBM进度] core 54/64 已完成，累计 3.4 秒
+[INFO][HBM进度] core 55/64 已完成，累计 3.4 秒
+[INFO][HBM进度] core 56/64 已完成，累计 3.5 秒
+[INFO][HBM进度] core 57/64 已完成，累计 3.5 秒
+[INFO][HBM进度] core 58/64 已完成，累计 3.6 秒
+[INFO][HBM进度] core 59/64 已完成，累计 3.7 秒
+[INFO][HBM进度] core 60/64 已完成，累计 3.7 秒
+[INFO][HBM进度] core 61/64 已完成，累计 3.8 秒
+[INFO][HBM进度] core 62/64 已完成，累计 4.0 秒
+[INFO][HBM进度] core 63/64 已完成，累计 4.0 秒
+[INFO][HBM进度] core 64/64 已完成，累计 4.1 秒
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=0
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=1
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=2
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=3
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=4
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=5
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=6
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=7
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=8
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=9
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=10
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=11
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=12
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=13
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=14
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=15
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=16
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=17
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=18
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=19
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=20
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=21
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=22
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=23
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=24
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=25
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=26
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=27
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=28
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=29
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=30
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=31
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=32
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=33
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=34
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=35
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=36
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=37
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=38
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=39
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=40
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=41
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=42
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=43
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=44
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=45
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=46
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=47
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=48
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=49
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=50
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=51
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=52
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=53
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=54
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=55
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=56
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=57
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=58
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=59
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=60
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=61
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=62
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb5 file_idx=63
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=0
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=1
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=2
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=3
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=4
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=5
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=6
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=7
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=8
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=9
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=10
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=11
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=12
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=13
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=14
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=15
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=16
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=17
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=18
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=19
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=20
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=21
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=22
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=23
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=24
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=25
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=26
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=27
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=28
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=29
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=30
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=31
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=32
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=33
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=34
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=35
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=36
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=37
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=38
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=39
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=40
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=41
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=42
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=43
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=44
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=45
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=46
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=47
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=48
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=49
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=50
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=51
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=52
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=53
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=54
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=55
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=56
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=57
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=58
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=59
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=60
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=61
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=62
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb6 file_idx=63
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=0
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=1
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=2
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=3
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=4
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=5
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=6
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=7
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=8
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=9
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=10
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=11
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=12
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=13
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=14
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=15
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=16
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=17
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=18
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=19
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=20
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=21
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=22
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=23
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=24
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=25
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=26
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=27
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=28
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=29
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=30
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=31
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=32
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=33
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=34
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=35
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=36
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=37
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=38
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=39
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=40
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=41
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=42
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=43
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=44
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=45
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=46
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=47
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=48
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=49
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=50
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=51
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=52
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=53
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=54
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=55
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=56
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=57
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=58
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=59
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=60
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=61
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=62
+[Warn] mb_transmit_all_ntt_win_data: missing/empty merged file, skip cb7 file_idx=63
+[INFO] 跳过 CB 5 的 autom 参数传输（缺少初始化数据长度文件）
+[INFO] 跳过 CB 6 的 autom 参数传输（缺少初始化数据长度文件）
+[INFO] 跳过 CB 7 的 autom 参数传输（缺少初始化数据长度文件）
+[INFO] run_init_data: 开始传输 NTT/INTT 窗口数据
+[INFO] mb_transmit_all_ntt_win_data: start (64-core merged), num_cb=8
+[INFO] mb_transmit_all_ntt_win_data: done, transmitted=320 skipped=192
+[INFO] run_init_data: NTT/INTT 窗口数据传输完成
+[Info] mb_status.mb_trans_cb_data_finish!
+[PROFILE][INIT] total=4296.246 ms HBM=4070.332 ms autom=65.092 ms NTT=142.909 ms other=17.913 ms
+[PROFILE][BRAM] calls=645 open_malloc=3.608 ms parse=70.316 ms dma_write=149.038 ms cleanup_other=9.218 ms
+[PROFILE][WR_RDY] page0_calls=646 page0_wait=48.768 ms page1_calls=0 page1_wait=0.000 ms
+[PROFILE][PIPELINE] cores=64 parse_cpu=3982.699 ms produce_wait=0.099 ms consume_wait=3744.385 ms
+------------------
+------------------
+Start INIT_DDR_INSTR
+[OK] mb_check_instr_depth_vs_hw: 指令深度均在硬件容量内(每CB<=0x1000000, mb<=0x8000000 条)
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb0_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb1_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb2_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb3_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb4_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb5_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb6_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/cb7_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/mb_instr.hex
+------------------
+------------------
+Start MB2_INIT_DDR_INSTR
+[OK] mb_check_instr_depth_vs_hw: 指令深度均在硬件容量内(每CB<=0x1000000, mb<=0x8000000 条)
+[Info] mb2_init.mb2_init_common: read from ./init_data/ckks_64core_N16/mul_32_cp/data/mb_instr.hex
+------------------
+------------------
+Start DO_INIT_INSTR_SEQUENCE
+[Info] mb_status.mb_set_init_instr: cb_instr=[6f 6f 51 3f 2e 2e 2e 2e] mb_instr=d
+[Info] mb_status.set_init_instr_number!
+[Info] mb_status.mb_start_trans_cb_instr!
+[Info] mb_status.mb_start_trans_mb_instr!
+------------------
+------------------
+Start DO_MB2_INIT_INSTR_SEQUENCE
+[Info] mb2_status.mb2_set_init_instr: mb_instr=d
+[Info] mb2_status.set_init_instr_number!
+[Info] mb2_status.mb2_start_trans_mb_instr!
+------------------
+------------------
+Start HW_COMPUTE
+[Info] mb2_status.mb2_all_boards_start_compute!
+[Info] mb_status.mb_all_boards_start_compute!
+[Info] mb_status.mb_check_cb_compute_end: cb_compute_end is not stable, cb_compute_end=0
+[Info] mb_status.mb_check_cb_compute_end: cb_compute_end is stable, cb_compute_end=255
+[Info] mb_status.mb_check_cb_compute_end: next step start_load_data!
+[Info] mb2_status.mb2_check_cb_compute_end: cb_compute_end is not stable, cb_compute_end=255
+[Info] mb2_status.mb2_check_cb_compute_end: cb_compute_end is stable, cb_compute_end=255
+[Info] mb2_status.mb2_check_cb_compute_end: next step start_load_data!
+------------------
+------------------
+Start DO_LOAD_DATA_RESULT_FILES
+[LOAD_DATA_RESULT] cb=0 batch=0 addr_offset=0x800d00 length=0x100
+[LOAD_DATA_RESULT] cb=1 batch=0 addr_offset=0x800d00 length=0x100
+------------------
+make run exit=0, tee exit=0
+已确认 128 个参考结果均有本次生成的回读文件。
+
+[2026-11-29T17:48:32+08:00] make compare FILE=mul_32_cp
+./diff_hbm.sh ./init_data/ckks_64core_N16/mul_32_cp/data/
+path1: /home/sharedisk01/lqa/host_260815/xdma/mb/output/mba_test
+path2: /home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/mul_32_cp/data
+所有文件都一致，测试通过!
+make compare exit=0, tee exit=0

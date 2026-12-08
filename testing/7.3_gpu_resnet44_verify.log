@@ -1,0 +1,4 @@
+====
+  accuracy: top1=0.9300  fhe_correct=93/100  plain_correct=95/100  mismatch=[37, 81]
+PASSED
+================ 1 passed, 71 deselected in 1945.23s (0:32:25) =================
