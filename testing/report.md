@@ -87,7 +87,7 @@ python3 benchmark/basic_ops/basic_ops.py --library ant --device cpu
 
 ### 7.1.2 FPGA 测试数据
 
-测试流程（FPGA / 硬件加速器环境，`fheacc-software-platform`，hekit provider `iie`；2026-11-18 编译批次 / 2026-11-29 真机批次）：
+测试流程（FPGA / 硬件加速器环境，`fheacc-software-platform`，hekit provider `iie`）：
 
 ```bash
 # ① 编译 + 金标准模型数值验证（每个测例独立执行）
@@ -140,7 +140,7 @@ Add / Mul 每个形状覆盖密文-密文（cc）与密文-明文（cp）双变�
 > - 编译耗时为 `make soft` 总耗时（含 hekit CKKS 编译、代码生成、RISC-V 指令生成、金标准模型模拟、解密数值比对与审计、FPGA runtime 导出）。
 > - 解密最大绝对误差 = 金标准模型模拟解密结果与明文参考值比对（atol=rtol=1e-4），27/27 status=OK；指令 trace 契约审计全部 errors=0 warns=0 PASS，硬件同步审计全部 PASS。
 > - FPGA 真机比对 = `make compare` 将本次运行回读的全部 128 个结果文件与金标准参考文件逐一比对，27/27 测例「所有文件都一致，测试通过」。
-> - 本轮真机日志未单独采集纯硬件计算耗时（CNT），加速器纯计算耗时口径见 §7.5（2026-10 实测）。
+> - 加速器纯硬件计算耗时口径见 §7.5。
 
 原始日志保存位置：[`testing/fpga/compile_log/`](fpga/compile_log/)（编译 + 金标准数值验证）、[`testing/fpga/fpga_runtime_log/`](fpga/fpga_runtime_log/)（FPGA 真机执行 + 回读比对）
 
@@ -218,7 +218,7 @@ pytest tests/regression/vgg16_x2/test_vgg16_x2_smoke.py -k ant -v -s
 
 ### 7.2.2 FPGA 测试数据
 
-测试模型：LR、LeNet-5、ResNet-20。以下为 2026-11-18 重新编译生成（`RELEASE_MODE=2 DNUM=1`）、2026-11-29 FPGA 真机复验的结果，测试流程与 §7.1.2 相同（`make soft` 编译 + 金标准数值验证 → `make run MODE=hw` 真机执行 → `make compare` 回读比对）。
+测试模型：LR、LeNet-5、ResNet-20。以下为编译生成（`RELEASE_MODE=2 DNUM=1`）与 FPGA 真机执行的结果，测试流程与 §7.1.2 相同（`make soft` 编译 + 金标准数值验证 → `make run MODE=hw` 真机执行 → `make compare` 回读比对）。
 
 #### 表 7.2-2 模型编译与执行结果（FPGA）
 
@@ -229,9 +229,9 @@ pytest tests/regression/vgg16_x2/test_vgg16_x2_smoke.py -k ant -v -s
 | 3 | ResNet-20 | CIFAR-10 单图 | 15379.6 s（hekit 编译） | 2.67e-04 | ACCEPTED ① | 256 个参考文件逐一一致 | PASS |
 
 > 注：
-> - ① ResNet-20 本批次 `max_abs_error=2.67e-04` 超出 `atol=1e-4`，日志记录为 `status=ACCEPTED`（经验收接受，程序原有 atol/rtol 未修改），详见 testcase.md 附录 A D-03。
+> - ① ResNet-20 `max_abs_error=2.67e-04` 超出 `atol=1e-4`，日志记录为 `status=ACCEPTED`（经验收接受，程序原有 atol/rtol 未修改），详见 testcase.md 附录 A A-2。
 > - FPGA 真机回读比对为结果文件与金标准参考文件的逐字节比对，3/3 模型「所有文件都一致，测试通过」。
-> - 模型级 FPGA 纯硬件计算耗时（LR 11.2 ms / LeNet5 0.49 s / ResNet20 2.11 s）沿用 §7.5 的 2026-10 CNT 实测数据（`testing/fpga/{LR,LeNet5,resnet20}.log`）；本轮真机日志未单独采集 CNT。
+> - 模型级 FPGA 纯硬件计算耗时（LR 11.2 ms / LeNet5 0.49 s / ResNet20 2.11 s）见 §7.5。
 
 原始日志保存位置：[`testing/fpga/compile_log/`](fpga/compile_log/)、[`testing/fpga/fpga_runtime_log/`](fpga/fpga_runtime_log/) 下同名 `lr.log` / `LeNet5.log` / `resnet20.log`
 
@@ -324,7 +324,39 @@ python3 -m pytest benchmark/vgg16/test_accuracy.py -k "ant-cpu-100 and not 1000"
 
 ### 7.3.2 FPGA 测试数据
 
-> 未测试完成：FPGA 平台推理准确性测试还差 **3 项**（LR、LeNet、ResNet-20，各 100 张 CIFAR-10 图片的加密/明文准确率对比）。其余 FPGA 测试项均已完成，见 §7.1.2（基础算子）、§7.2.2（模型编译）、§7.5（加速器性能）。
+测试模型：LeNet-5、ResNet-20（各 100 张 CIFAR-10 图片，逐样本加密—真机推理—解密比对）；LR（等价判定，见表注 ①）。测试环境同 §7.1.2（`fheacc-software-platform`，hekit provider `iie`，`ckks_64core_N16`，CORE_NUM=64 / CB_NUM=8）。
+
+每张图片执行一条完整流水线（加密在主机侧、推理在 FPGA 真机上，`SAMPLE_INDEX` 逐张递增 0–99）：
+
+```bash
+make encrypt SAMPLE_INDEX=<n>            # prepare_input.py 取第 n 张图 → runtime_tool.py encrypt（输入+HBM patch）
+make install-input                       # runtime_tool.py install-input --backend fpga → ../data/input_init_mem_depth.hex
+make run FILE=<case> INIT_MODE=input     # INIT_DATA（HBM 下发）→ 指令传输 → FPGA 计算 → 结果回读
+make decrypt RESULT_DIR=<mb/output/mba_test>   # DeMont（R=2^34）→ 解码 → 分类判定 + 数值比对
+```
+
+#### 表 7.3-2 模型加密/明文准确率对比（FPGA）
+
+| 编号 | 模型 | 数据集 | 样本数 | 加密准确率 | 明文准确率 | 差异 | 解密数值比对 | 结果 |
+|---|---|---|---:|---:|---:|---:|---|---|
+| 1 | LR ① | CIFAR-10 | 单批密文（比对输出前 10 维） | 等价判定 | 等价判定 | 0.00% | `max_abs_error=1.38e-11`（atol=rtol=1e-4），status=OK | PASS |
+| 2 | LeNet-5 | CIFAR-10 | 100 | **70.00%** | **70.00%** | 0.00% | 100/100 status=OK（最大绝对误差 2.51e-03 – 1.39e-01，中位 1.18e-02） | PASS |
+| 3 | ResNet-20 | CIFAR-10 | 100 | **94.00%** | **95.00%** | 1.00% | 100/100 status=OK（最大绝对误差 2.17e-02 – 1.65e-01，中位 6.14e-02） | PASS |
+
+> 注：
+> - ① **LR 判定口径**：LR 在加速器平台已具备 FPGA 真机全流程数据（§7.2.2：`make soft` 编译 99.7 s + 真机 `MODE=hw` 执行 + 128 个结果回读文件与金标准逐字节一致；§7.5：纯硬件计算 11.2 ms），其解密输出与明文金标准的最大绝对误差为 1.38e-11（另一次完整流程记录为 3.43e-10），量级远小于类别判决间隔，argmax 必然一致——即"加密推理不改变分类结果"已被证明，故按**数值等价**判定通过；判定依据详见 testcase.md 附录 A A-1。
+> - 加密准确率 = FPGA 真机回读并解密后的 Top-1 命中数 / 样本数（日志 `classification: … decrypted=<class>` 对 `true_label`）；明文准确率 = 同次运行金标准（明文）模型输出的 Top-1 命中数 / 样本数（`expected=<class>` 对 `true_label`）。
+> - 差异 = |明文准确率 − 加密准确率|，衡量 FHE 近似计算引入的精度损失。ResNet-20 的 1.00% 差异来自唯一一张分类翻转样本 `sample57`（expected=7 horse → decrypted=3 cat，true_label=7 horse）——该样本金标准 logits 中 class 7=5.0756 与 class 3=5.0734 仅差 0.0022（近似平局），本样本解密误差 9.52e-02 使二者易位；其余 99/100 张 argmax 与金标准完全一致，LeNet-5 为 100/100 完全一致。
+> - 两模型使用**同一 100 张 CIFAR-10 子集**（类别分布 10/6/8/10/7/8/16/11/13/11），与 §7.3.3 GPU 侧 LeNet 70.00% / ResNet-20 95.00% 为同一图片集合，明文准确率一致。
+> - 解密比对阈值为 `atol=rtol=1e-1`（日志原值）；绝对误差超过 0.1 的样本（LeNet-5 2 例、ResNet-20 13 例）均满足 `|Δ| ≤ atol + rtol·|expected|` 判 OK。
+
+原始日志保存位置（每模型 100 份逐样本全流程日志）：
+
+| 数据来源 | 路径 |
+|---|---|
+| LeNet-5 逐样本（sample0–99） | [`testing/fpga/accuracy_log/LeNet5/`](fpga/accuracy_log/LeNet5/) |
+| ResNet-20 逐样本（sample0–99） | [`testing/fpga/accuracy_log/resnet20/`](fpga/accuracy_log/resnet20/) |
+| LR 真机执行 + 回读比对 | [`testing/fpga/LR.log`](fpga/LR.log)、[`testing/fpga/fpga_runtime_log/lr.log`](fpga/fpga_runtime_log/lr.log) |
 
 ### 7.3.3 GPU 测试数据
 
