@@ -1,0 +1,20 @@
+Checks: '-*,readability-identifier-naming'
+CheckOptions:
+  # Global variables, functions and methods use Leading_upper_snake_case:
+  # the first word is capitalized, the following words are lower case
+  # (for example Foo_bar_baz). Requires clang-tidy 18 or newer.
+  - { key: readability-identifier-naming.StructCase,            value: UPPER_CASE }
+  - { key: readability-identifier-naming.ClassCase,             value: UPPER_CASE }
+  - { key: readability-identifier-naming.UnionCase,             value: UPPER_CASE }
+  - { key: readability-identifier-naming.EnumCase,              value: UPPER_CASE }
+  - { key: readability-identifier-naming.EnumConstantCase,      value: UPPER_CASE }
+  - { key: readability-identifier-naming.TypedefCase,           value: UPPER_CASE }
+  - { key: readability-identifier-naming.MacroDefinitionCase,   value: UPPER_CASE }
+  - { key: readability-identifier-naming.ConstexprVariableCase, value: UPPER_CASE }
+  - { key: readability-identifier-naming.NamespaceCase,         value: lower_case }
+  - { key: readability-identifier-naming.LocalVariableCase,     value: lower_case }
+  - { key: readability-identifier-naming.MemberCase,            value: lower_case }
+  - { key: readability-identifier-naming.MemberPrefix,          value: _ }
+  - { key: readability-identifier-naming.GlobalVariableCase,    value: Leading_upper_snake_case }
+  - { key: readability-identifier-naming.FunctionCase,          value: Leading_upper_snake_case }
+  - { key: readability-identifier-naming.MethodCase,            value: Leading_upper_snake_case }

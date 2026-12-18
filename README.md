@@ -9,97 +9,72 @@ FHE represents a revolutionary cryptographic technology that enables direct comp
 
 ANT-ACE is tailored for Privacy-Preserving Machine Learning (PPML) Inference Applications. In this setup, ML inference operates in the cloud, enabling clients to upload their data and receive inference results. Typically, ML inference services transfer both data and results in plaintext, risking exposure to privacy breaches. Although traditional symmetric encryption secures data during transmission, it does not prevent privacy leaks within the cloud infrastructure. There is a risk that service providers might access the data, either inadvertently or with malicious intent. However, using homomorphic encryption allows ML inference to be performed directly on encrypted user data. This method ensures that sensitive user data is shielded from unauthorized access at all stages of the cloud-based inference process.
 
-<p align="center"><img src="scripts/ace-ppml.png" width="40%"></p>
+<p align="center"><img src="doc/images/ace-ppml.png" width="40%"></p>
 
 ANT-ACE takes a pre-trained ML model as input and compiles it into an FHE program directly for both the server side and client side. This makes ANT-ACE easily integrable into any existing ML framework, such as ONNX, PyTorch, TensorFlow, and others. In this way, the development of FHE applications is greatly simplified. As a result, developers won't need to understand the sophisticated mathematical foundations behind FHE, grasp the intricacies of effectively using FHE libraries, or manually manage trade-offs between correctness, security, and performance involving security parameter selection and complex optimizations regarding homomorphic operations such as noise and scale management. This significantly simplifies the development process for FHE applications.
 
-<p align="center"><img src="scripts/ace-ml-integ.png" width="80%"></p>
+<p align="center"><img src="doc/images/ace-ml-integ.png" width="80%"></p>
 
 Currently, ANT-ACE is designed with a compiler infrastructure that supports five levels of abstraction (i.e., five IRs) to compile pre-trained ML models operating on multi-dimensional tensors into low-level polynomial operations. These five phases successively translate pre-trained models into C/C++ programs by automatically performing various analyses and optimizations to make trade-offs between correctness, security, and performance.
 
-<p align="center"><img src="scripts/ace-arch.png" width="90%"></p>
-
+<p align="center"><img src="doc/images/ace-arch.png" width="90%"></p>
 
 The ANT-ACE compiler framework marks an initial step in our FHE compiler technology research. We have developed fundamental capabilities for an FHE compiler focused on privacy-preserving machine learning inference, showcased through multiple abstraction levels that automate ONNX model inference using CKKS-encrypted data on CPUs. Future extensions of ANT-ACE will support various input formats and FHE schemes across different computing architectures, including GPUs, enhanced by contributions from open-source communities.
-</div>
-</div>
 
-# Repository Overview
-- **air-infra:** Contains the base components of the ACE compiler.
-- **fhe-cmplr:** Houses FHE-related components of the ACE compiler.
-- **FHE-MP-CNN:** Directory with EXPERT-implemented source code.
-- **model:** Stores pre-trained ONNX models.
-- **nn-addon:** Includes ONNX-related components for the ACE compiler.
-- **scripts:** Scripts for building and running ACE and EXPERT tests.
-- **README.md:** This README file.
-- **docker/Dockerfile:** File used to build the Docker image.
-- **requirements.txt:** Specifies Python package requirements.
+## Repository overview
 
-# Build ANT-ACE Compiler
+ANT-ACE is a unified FHE compiler repository containing the AIR compiler infrastructure, NN front-end, FHE compiler, and runtime library (`rtlib`).
 
-## 1. Preparing a Docker environment to Build and Test the ANT-ACE Compiler
+- `include/` — public headers, split by layer: `include/air`, `include/nn`, `include/fhe`, `include/rt`
+- `src/` — sources and component build files:
+  - `src/air` — AIR infrastructure (base/core/driver/opt/cg/plugin/util + irgen)
+  - `src/nn` — NN front-end (onnx/onnx2air/vector/llama/opt/driver)
+  - `src/fhe` — FHE compiler (ckks/poly/sihe/opt/cg/driver)
+  - `src/rtlib` — standalone runtime sub-build (common/ant/seal/openfhe/phantom/ace)
+- `tests/` — tests organized as `tests/<layer>/{unit,integration,e2e}`; FHE additionally has `accuracy/perf`
+- `benchmark/` — rtlib benchmarks
+- `cmake/` — build helpers and modules
+- `devtools/` — formatting/checking tools and hooks
+- `doc/` — design documents per layer
+- `bindings/` — Python bindings (`dsl_pybind11`)
+- [`Dockerfile`](Dockerfile) — development image, built from the repository root
+- [`CODING_STYLE.md`](CODING_STYLE.md) — coding-style rules and how to check them
 
-It's recommended to use a Docker environment to Build and Test the ANT-ACE Compiler. You may set up your own environment on other Linux platforms with necessary Linux and Python packages listed in [*Dockerfile*](docker/Dockerfile.dev) and [*requirements.txt*](requirements.txt).
+## Development environment
 
-### Option A: Pull pre-built image and clone inside container
+Build the supplied Ubuntu development image from the repository root, then mount the source tree in a container:
 
-Pull the pre-built docker image (opencc/dev:ubuntu24.04) from Docker Hub:
-
-```
-docker pull opencc/dev:ubuntu24.04
-docker run -it --name ace -v "$(pwd)":/app --privileged opencc/dev:ubuntu24.04 bash
-```
-
-The container will launch and enter the `/app` directory. Then clone the repository inside the container:
-
-```
-root@xxxxxx:/app# git clone https://github.com/ant-research/ace-compiler.git
+```bash
+docker build -t ace-compiler:dev .
+docker run --rm -it -v "$PWD:/app" -w /app ace-compiler:dev bash
 ```
 
-### Option B: Clone repository and build image locally
+The `Dockerfile` lists the required Linux and Python packages for a non-containerized setup.
 
-If you encounter issues pulling the pre-built image, you can build the image from the [*Dockerfile*](docker/Dockerfile.dev):
+## Build and test
 
-```
-git clone https://github.com/ant-research/ace-compiler.git
-cd ace-compiler
-docker build -t ace:latest -f docker/Dockerfile.dev --build-arg BASE_IMAGE=ubuntu:24.04 .
-docker run -it --name ace -v "$(pwd)":/app --privileged ace:latest bash
-```
+Run the following commands from the repository root in the development environment:
 
-## 2. Building the ACE Compiler
-To build the ACE compiler, navigate to the `/app` directory within the container and run:
-```
-/app/scripts/build_cmplr.sh Release
-```
-Upon successful completion, you will see:
-```
-Info: build project succeeded. FHE compiler executable can be found in /app/ace_cmplr/bin/fhe_cmplr
-root@xxxxxx:/app#
-```
-The ACE compiler will be built under `/app/release` and installed in the `/app/ace_cmplr` directory.
-
-For debug purpose, run
-```
-/app/scripts/build_cmplr.sh Debug
-```
-The ACE compiler will be built under `/app/debug`.
-
-## 3. Building and run ResNet20-CIFAR model
-To build the ResNet20-CIFAR model, navigate to the `/app/release` directory within the container and run:
-```
-cd /app/release
-/app/scripts/build_resnet20_cifar10.sh test
-```
-'test' is just a configuration name and can be replaced by any other string. Upon successful completion, you will see:
-```
-[INFO]: build resnet20_cifar10 succeeded.
-root@xxxxxx:/app/release#
+```bash
+cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
-To run this model with first 10 images in CIFAR-10 dataset, run:
-```
-./dataset/resnet20_cifar10.test test_batch.bin 0 9
-```
-where 'test_batch.bin' is the path to CIFAR-10 data file, 0 and 9 is the index of start and end image. 
+Build order is fixed: `air → nn → fhe`; `rtlib` is built as a standalone `ExternalProject` sub-build triggered from the FHE stage.
 
+Common options:
+
+- `BUILD_STATIC`, `BUILD_SHARED`, `BUILD_UNITTEST`, `BUILD_BENCH`
+- `AIR_BUILD_TEST`, `NN_BUILD_TEST`, `FHE_BUILD_TEST` — build tests
+- `FHE_ENABLE_SEAL`, `FHE_ENABLE_SEAL_BTS`, `FHE_ENABLE_OPENFHE`, `FHE_ENABLE_PHANTOM`, `FHE_ENABLE_ACE` — runtime backends
+- `BUILD_WITH_OPENMP` — enable OpenMP
+- `ACE_ENABLE_ACCURACY_TESTS` — register FHE accuracy/performance scripts with CTest
+
+CTest labels are `<layer>` x `<kind>`, for example `-L air` or `-L "unit;fhe"`.
+
+The optional ACE backend has no default source repository. To enable it, provide an accessible repository explicitly with `-DFHE_ENABLE_ACE=ON -DACE_LIBRARY_URL=<repository-url>`.
+
+## Include-layout note
+
+The compiler layers share many header basenames (`config.h`, `handler.h`, `pass.h`, and others). They are domain-specific: do not flatten the layer/component subdirectories under `include/`.
