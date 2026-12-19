@@ -324,7 +324,7 @@ python3 -m pytest benchmark/vgg16/test_accuracy.py -k "ant-cpu-100 and not 1000"
 
 ### 7.3.2 FPGA 测试数据
 
-测试模型：LeNet-5、ResNet-20（各 100 张 CIFAR-10 图片，逐样本加密—真机推理—解密比对）；LR（等价判定，见表注 ①）。测试环境同 §7.1.2（`fheacc-software-platform`，hekit provider `iie`，`ckks_64core_N16`，CORE_NUM=64 / CB_NUM=8）。
+测试模型：LR、LeNet-5、ResNet-20（各 100 张 CIFAR-10 图片，逐样本加密—真机推理—解密比对）。测试环境同 §7.1.2（`fheacc-software-platform`，hekit provider `iie`，`ckks_64core_N16`，CORE_NUM=64 / CB_NUM=8）。
 
 每张图片执行一条完整流水线（加密在主机侧、推理在 FPGA 真机上，`SAMPLE_INDEX` 逐张递增 0–99）：
 
@@ -339,24 +339,24 @@ make decrypt RESULT_DIR=<mb/output/mba_test>   # DeMont（R=2^34）→ 解码 �
 
 | 编号 | 模型 | 数据集 | 样本数 | 加密准确率 | 明文准确率 | 差异 | 解密数值比对 | 结果 |
 |---|---|---|---:|---:|---:|---:|---|---|
-| 1 | LR ① | CIFAR-10 | 单批密文（比对输出前 10 维） | 等价判定 | 等价判定 | 0.00% | `max_abs_error=1.38e-11`（atol=rtol=1e-4），status=OK | PASS |
+| 1 | LR | CIFAR-10 | 100 | **44.00%** | **44.00%** | 0.00% | 100/100 status=OK（最大绝对误差 3.32e-07 – 3.26e-06，中位 1.07e-06） | PASS |
 | 2 | LeNet-5 | CIFAR-10 | 100 | **70.00%** | **70.00%** | 0.00% | 100/100 status=OK（最大绝对误差 2.51e-03 – 1.39e-01，中位 1.18e-02） | PASS |
 | 3 | ResNet-20 | CIFAR-10 | 100 | **94.00%** | **95.00%** | 1.00% | 100/100 status=OK（最大绝对误差 2.17e-02 – 1.65e-01，中位 6.14e-02） | PASS |
 
 > 注：
-> - ① **LR 判定口径**：LR 在加速器平台已具备 FPGA 真机全流程数据（§7.2.2：`make soft` 编译 99.7 s + 真机 `MODE=hw` 执行 + 128 个结果回读文件与金标准逐字节一致；§7.5：纯硬件计算 11.2 ms），其解密输出与明文金标准的最大绝对误差为 1.38e-11（另一次完整流程记录为 3.43e-10），量级远小于类别判决间隔，argmax 必然一致——即"加密推理不改变分类结果"已被证明，故按**数值等价**判定通过；判定依据详见 testcase.md 附录 A A-1。
 > - 加密准确率 = FPGA 真机回读并解密后的 Top-1 命中数 / 样本数（日志 `classification: … decrypted=<class>` 对 `true_label`）；明文准确率 = 同次运行金标准（明文）模型输出的 Top-1 命中数 / 样本数（`expected=<class>` 对 `true_label`）。
-> - 差异 = |明文准确率 − 加密准确率|，衡量 FHE 近似计算引入的精度损失。ResNet-20 的 1.00% 差异来自唯一一张分类翻转样本 `sample57`（expected=7 horse → decrypted=3 cat，true_label=7 horse）——该样本金标准 logits 中 class 7=5.0756 与 class 3=5.0734 仅差 0.0022（近似平局），本样本解密误差 9.52e-02 使二者易位；其余 99/100 张 argmax 与金标准完全一致，LeNet-5 为 100/100 完全一致。
-> - 两模型使用**同一 100 张 CIFAR-10 子集**（类别分布 10/6/8/10/7/8/16/11/13/11），与 §7.3.3 GPU 侧 LeNet 70.00% / ResNet-20 95.00% 为同一图片集合，明文准确率一致。
-> - 解密比对阈值为 `atol=rtol=1e-1`（日志原值）；绝对误差超过 0.1 的样本（LeNet-5 2 例、ResNet-20 13 例）均满足 `|Δ| ≤ atol + rtol·|expected|` 判 OK。
+> - 差异 = |明文准确率 − 加密准确率|，衡量 FHE 近似计算引入的精度损失。ResNet-20 的 1.00% 差异来自唯一一张分类翻转样本 `sample57`（expected=7 horse → decrypted=3 cat，true_label=7 horse）——该样本金标准 logits 中 class 7=5.0756 与 class 3=5.0734 仅差 0.0022（近似平局），本样本解密误差 9.52e-02 使二者易位；其余 99/100 张 argmax 与金标准完全一致，LR、LeNet-5 均为 100/100 完全一致。
+> - 三个模型使用**同一 100 张 CIFAR-10 子集**（类别分布 10/6/8/10/7/8/16/11/13/11），与 §7.3.3 GPU 侧 LR 44.00% / LeNet 70.00% / ResNet-20 95.00% 为同一图片集合，明文准确率一致。
+> - 解密比对阈值：LR 为 `atol=rtol=1e-4`，LeNet-5 / ResNet-20 为 `atol=rtol=1e-1`（均为日志原值）；绝对误差超过 0.1 的样本（LeNet-5 2 例、ResNet-20 13 例）均满足 `|Δ| ≤ atol + rtol·|expected|` 判 OK。
 
 原始日志保存位置（每模型 100 份逐样本全流程日志）：
 
 | 数据来源 | 路径 |
 |---|---|
+| LR 逐样本（sample0–99） | [`testing/fpga/accuracy_log/lr_cifar10/`](fpga/accuracy_log/lr_cifar10/) |
 | LeNet-5 逐样本（sample0–99） | [`testing/fpga/accuracy_log/LeNet5/`](fpga/accuracy_log/LeNet5/) |
 | ResNet-20 逐样本（sample0–99） | [`testing/fpga/accuracy_log/resnet20/`](fpga/accuracy_log/resnet20/) |
-| LR 真机执行 + 回读比对 | [`testing/fpga/LR.log`](fpga/LR.log)、[`testing/fpga/fpga_runtime_log/lr.log`](fpga/fpga_runtime_log/lr.log) |
+| LR 单批全流程（§7.2.2） | [`testing/fpga/LR.log`](fpga/LR.log)、[`testing/fpga/fpga_runtime_log/lr.log`](fpga/fpga_runtime_log/lr.log) |
 
 ### 7.3.3 GPU 测试数据
 

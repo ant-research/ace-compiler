@@ -1,0 +1,78 @@
+lr_cifar10 sample 32 全流程
+== make encrypt SAMPLE_INDEX=32
+make: 进入目录“/home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime”
+python3 prepare_input.py --sample-index "32" --input-dir "input"
+Prepared lr_cifar10 sample 32, label=4, input=/home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime/input
+python3 bin/runtime_tool.py encrypt --input-dir "input" --output-dir "encrypted"
+Encrypted inputs and HBM patches: /home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime/encrypted
+make: 离开目录“/home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime”
+== make install-input
+make: 进入目录“/home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime”
+python3 bin/runtime_tool.py install-input --backend "fpga" --input-dir "encrypted" --data-dir "../data"
+FPGA input files exported: /home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/data/input_init_mem_depth.hex
+make: 离开目录“/home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime”
+== make run FILE=lr_cifar10 INIT_MODE=input
+[OK] mb_check_instr_depth_vs_hw: 指令深度均在硬件容量内(每CB<=0x1000000, mb<=0x8000000 条)
+[阶段] INIT_DATA 开始
+[流程] 初始化开始
+[INFO][INPUT-INIT] 只初始化输入数据：4 块已规划入段表
+[INFO][HBM进度] core 16/64 已完成
+[INFO][HBM进度] core 32/64 已完成
+[INFO][HBM进度] core 48/64 已完成
+[INFO][HBM进度] core 64/64 已完成
+[Info] mb_status.mb_trans_cb_data_finish!
+[阶段] INIT_DATA 完成
+[流程] 初始化结束
+[阶段] 计算主流程 开始
+[流程] 指令传输开始
+[阶段] 计算（含指令传输） 开始
+[OK] mb_check_instr_depth_vs_hw: 指令深度均在硬件容量内(每CB<=0x1000000, mb<=0x8000000 条)
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb0_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb1_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb2_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb3_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb4_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb5_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb6_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/cb7_instr.hex
+[Info] mb_init.mb_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/mb_instr.hex
+[OK] mb_check_instr_depth_vs_hw: 指令深度均在硬件容量内(每CB<=0x1000000, mb<=0x8000000 条)
+[Info] mb2_init.mb2_init_common: read from ./init_data/ckks_64core_N16/lr_cifar10/data/mb_instr.hex
+[Info] mb_status.mb_set_init_instr: cb_instr=[115c6 115c6 115a8 11596 6a0 178 178 178] mb_instr=6575
+[Info] mb_status.set_init_instr_number!
+[Info] mb_status.mb_start_trans_cb_instr!
+[Info] mb_status.mb_start_trans_mb_instr!
+[Info] mb2_status.mb2_set_init_instr: mb_instr=6575
+[Info] mb2_status.set_init_instr_number!
+[Info] mb2_status.mb2_start_trans_mb_instr!
+[流程] 指令传输结束
+[流程] 计算开始
+[Info] mb2_status.mb2_all_boards_start_compute!
+[Info] mb_status.mb_all_boards_start_compute!
+[Info] mb_status.mb_check_cb_compute_end: cb_compute_end is not stable, cb_compute_end=0
+[Info] mb_status.mb_check_cb_compute_end: cb_compute_end is stable, cb_compute_end=255
+[Info] mb_status.mb_check_cb_compute_end: next step start_load_data!
+[Info] mb2_status.mb2_check_cb_compute_end: cb_compute_end is not stable, cb_compute_end=255
+[Info] mb2_status.mb2_check_cb_compute_end: cb_compute_end is stable, cb_compute_end=255
+[Info] mb2_status.mb2_check_cb_compute_end: next step start_load_data!
+[流程] 计算结束
+[结果] 测例 = lr_cifar10
+[阶段] 计算主流程 完成
+[阶段] 结果回读 开始
+[流程] 结果加载开始
+[LOAD_DATA_RESULT] cb=0 batch=0 addr_offset=0x800c00 length=0x100
+[LOAD_DATA_RESULT] cb=1 batch=0 addr_offset=0x800c00 length=0x100
+[阶段] 结果回读 完成
+[流程] 结果加载结束
+make run exit=0, tee exit=0
+== make decrypt RESULT_DIR=/home/sharedisk01/lqa/host_260815/xdma/mb/output/mba_test
+make: 进入目录“/home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime”
+python3 bin/runtime_tool.py decrypt --result-dir "/home/sharedisk01/lqa/host_260815/xdma/mb/output/mba_test" --output-dir "decoded" --encrypted-dir "encrypted" 
+[decrypt] DeMont applied: R=2^34, Q limbs=2, components=2
+Decoded slots: /home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime/decoded/output.json
+classification: expected=2 (bird), decrypted=2 (bird), true_label=4 (deer)
+output: decrypted=[-0.20546491, -0.95212958, 0.65015613, -0.048321867, -0.22524332, 0.17757458, 0.37043476, 0.57749521, ...] len=10
+output: expected=[-0.20546509, -0.95212877, 0.65015662, -0.048321892, -0.22524339, 0.17757465, 0.37043464, 0.57749534, ...] len=10
+output: max_abs_error=8.121842e-07, max_rel_error=9.646826e-07, atol=1.000e-04, rtol=1.000e-04, status=OK
+make: 离开目录“/home/sharedisk01/lqa/host_260815/xdma/mb/init_data/ckks_64core_N16/lr_cifar10/runtime”
+make decrypt exit=0

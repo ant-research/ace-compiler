@@ -51,7 +51,7 @@
 | TQZS-CPU-001 | 推理准确性测试-AlexNet 模型（CPU 平台） | CPU | ①+② | 通过 | `benchmark/…/alexnet_cifar10_ant_cpu_100img.yml` |
 | TQZS-CPU-002 | 推理准确性测试-ResNet-20 模型（CPU 平台） | CPU | ①+② | 通过 | `benchmark/…/resnet20_cifar10_ant_cpu_100img.yml` |
 | TQZS-CPU-003 | 推理准确性测试-VGG16 模型（CPU 平台） | CPU | ①+② | 通过 | `benchmark/…/vgg16_cifar10_ant_cpu_100img.yml` |
-| TQZS-ACC-001 | 推理准确性测试-LR 模型（加速器平台） | ACC | ③+④ | 通过 | `testing/fpga/LR.log`、`testing/fpga/{compile_log,fpga_runtime_log}/lr.log`（数值等价判定，见附录 A A-1） |
+| TQZS-ACC-001 | 推理准确性测试-LR 模型（加速器平台） | ACC | ③+④ | 通过 | `testing/fpga/accuracy_log/lr_cifar10/sample{0..99}.log` |
 | TQZS-ACC-002 | 推理准确性测试-LeNet 模型（加速器平台） | ACC | ③+④ | 通过 | `testing/fpga/accuracy_log/LeNet5/sample{0..99}.log` |
 | TQZS-ACC-003 | 推理准确性测试-ResNet-20 模型（加速器平台） | ACC | ③+④ | 通过 | `testing/fpga/accuracy_log/resnet20/sample{0..99}.log` |
 | TQZS-GPU-001 | 推理准确性测试-LR 模型（GPU 平台） | GPU | ① | 通过 | `benchmark/…/lr_1d_phantom_cuda_100img.yml` |
@@ -836,26 +836,26 @@
 | **测试用例初始化** | 启动测试服务器 2 |
 | **前提与约束** | 使用指令 top 查看服务器 CPU 和内存使用情况，确认 CPU 占用率接近 0，空闲内存大于 512GB；确认 AMD Alveo V80 加速卡在位、驱动正常。 |
 | **终止条件** | 正常终止条件：按正常测试步骤完成测试过程。<br>异常终止条件：被测软件功能实现错误、测试用例设计错误、操作错误、测试环境出现异常情况。 |
-| **输入及操作说明** | 在加速器测试服务器 `fheacc-software-platform` 工程（hekit provider `iie`）中执行 LR 真机全流程：<br>`$ make soft TEST_NAME=lr RELEASE_MODE=2 DNUM=1`（hekit 编译+代码生成 → 金标准模型模拟 → 解密数值比对 → trace 契约/硬件同步审计 → FPGA runtime 导出）<br>`$ make run FILE=lr MODE=hw`（HBM 数据/指令下发 → FPGA 计算 → 结果回读）<br>`$ make compare FILE=lr`（回读结果与金标准参考文件逐一比对）<br>`$ make decrypt`（DeMont 反变换 → 解码 → 与明文金标准输出逐元素比对，atol=rtol=1e-4） |
+| **输入及操作说明** | 在加速器测试服务器 `fheacc-software-platform` 工程（hekit provider `iie`，`ckks_64core_N16`，CORE_NUM=64 / CB_NUM=8）中，对 100 张 CIFAR-10 图片**逐样本**执行完整真机流水线（`SAMPLE_INDEX` 取 0–99，每张图片一份日志）：<br>`$ make encrypt SAMPLE_INDEX=<n>`（`prepare_input.py` 取第 n 张图 → `runtime_tool.py encrypt` 加密输入与 HBM patch）<br>`$ make install-input`（`runtime_tool.py install-input --backend fpga` → `data/input_init_mem_depth.hex`）<br>`$ make run FILE=lr_cifar10 INIT_MODE=input`（INIT_DATA：4 块输入下发 64 core HBM → 指令传输 → FPGA 计算 → 结果回读，exit=0）<br>`$ make decrypt RESULT_DIR=<mb/output/mba_test>`（DeMont R=2^34 → 解码 → `classification` 分类判定 + 输出向量数值比对，atol=rtol=1e-4） |
 | **期望测试结果** | LR 模型 100 张 CIFAR-10 图片的加密推理准确率与非加密推理准确率差异 ≤ 1%。 |
 | **评估准则** | |加密准确率 − 非加密准确率| ≤ 1%，为通过。 |
-| **测试结果** | 通过（**等价判定**，口径说明见下）。LR 模型在加速器平台完成 FPGA 真机全流程：`make soft` 编译总耗时 99.7 s，指令 trace 契约审计 errors=0 warns=0 PASS，解密数值比对 `max_abs_error=1.38e-11`、`status=OK`（atol=rtol=1e-4；另一次完整流程记录为 3.43e-10）；真机执行后 `make compare`，128 个结果回读文件与金标准参考文件逐一一致，「所有文件都一致，测试通过」；纯硬件计算耗时 11.2 ms（§7.5）。加速器解密输出与明文金标准的偏差量级为 1e-11 ~ 1e-10，远小于 LR 类别判决间隔，**argmax 必然一致**，即加密推理不改变分类结果，加密准确率与非加密准确率差异为 0.00%，满足 ≤ 1% 准则。<br>**判定依据**：本用例以「单批密文数值等价 + 回读文件逐字节一致 + 纯硬件计算耗时」为证据判定通过，详见附录 A A-1。 |
+| **测试结果** | 通过。100 张 CIFAR-10 图片逐样本 FPGA 真机流水线全部执行成功（`make run exit=0`、`make decrypt exit=0`，100/100），解密数值比对全部 `status=OK`（最大绝对误差 3.317e-07 – 3.259e-06，中位 1.065e-06；本批阈值 atol=rtol=1e-4）。**加密推理准确率 44.00%，非加密（金标准明文）推理准确率 44.00%，差异 0.00%**，100/100 张 argmax 与金标准完全一致，满足 ≤ 1% 准则。（同一图片集合在 GPU 平台的准确率亦为 44.00% / 44.00%，见 TQZS-GPU-002；LR 单批密文全流程的编译与回读比对证据见 MXBY-ACC-001 及 report.md §7.2.2。） |
 | **测试结论** | 通过 |
 | **测试人员** | 　 |
 | **监督人员** | 　 |
 | **测试时间** | 　 |
 | **设计人员** | 　 |
 
-**测试数据（加速器真机）**
+**测试数据（100 张 CIFAR-10 图片，FPGA 真机逐样本）**
 
 | 项目 | 数值 |
 |---|---|
-| 加密推理准确率 | 等价判定（解密输出与明文金标准 argmax 一致） |
-| 非加密推理准确率 | 等价判定（同上，金标准为明文输出） |
+| 加密推理准确率 | 44.00%（44/100） |
+| 非加密推理准确率 | 44.00%（44/100） |
 | 差异 | 0.00% |
-| 解密最大绝对误差 | 1.38e-11（另一次完整流程记录 3.43e-10；atol=rtol=1e-4，status=OK） |
-| FPGA 真机回读比对 | 128 个结果文件与金标准逐字节一致 |
-| 原始日志 | `testing/fpga/LR.log`、`testing/fpga/compile_log/lr.log`、`testing/fpga/fpga_runtime_log/lr.log` |
+| argmax 与金标准一致 | 100/100 |
+| 解密数值比对 | 100/100 `status=OK`；最大绝对误差 3.317e-07 – 3.259e-06，中位 1.065e-06（atol=rtol=1e-4） |
+| 原始日志 | `testing/fpga/accuracy_log/lr_cifar10/sample0.log` … `sample99.log`（100 份逐样本全流程日志） |
 
 #### TQZS-ACC-002　推理准确性测试-LeNet 模型（加速器平台）
 
@@ -1270,7 +1270,7 @@
 | **合计** | **38** | **38** | **0** | **100%** |
 
 > 本执行单共 38 条用例，全部执行完毕且全部通过，无致命性、严重性、一般性问题。
-> 加速器平台基础算子测试（JCBY-ACC-001~004）覆盖 Add / Mul / MVM / Conv 共 27 项测例，编译生成与 FPGA 真机执行回读比对均一致；推理准确性测试（TQZS-ACC-001~003）中，LeNet-5 / ResNet-20 各 100 张 CIFAR-10 图片逐样本 FPGA 真机流水线（加密准确率 70.00% / 94.00%，明文 70.00% / 95.00%，差异 0.00% / 1.00%，均满足 ≤ 1% 准则），LR 按数值等价证据判定通过（判定依据见附录 A A-1）。
+> 加速器平台基础算子测试（JCBY-ACC-001~004）覆盖 Add / Mul / MVM / Conv 共 27 项测例，编译生成与 FPGA 真机执行回读比对均一致；推理准确性测试（TQZS-ACC-001~003）中，LR / LeNet-5 / ResNet-20 各 100 张 CIFAR-10 图片逐样本 FPGA 真机流水线（加密准确率 44.00% / 70.00% / 94.00%，明文 44.00% / 70.00% / 95.00%，差异 0.00% / 0.00% / 1.00%，均满足 ≤ 1% 准则）。
 > 指标3（CPU 性能）、指标4（加速器性能）的判定依据测试项（7.4、7.5）已完整执行且全部通过。
 
 ---
@@ -1279,8 +1279,8 @@
 
 | 编号 | 事项 | 说明 | 涉及用例 |
 |---|---|---|---|
-| A-1 | 判定依据（加速器） | LR 模型以「单批密文数值等价（`max_abs_error=1.38e-11`，atol=rtol=1e-4）+ 128 个结果回读文件与金标准逐字节一致 + 纯硬件计算耗时 11.2 ms」判定通过；LeNet-5 / ResNet-20 以 100 张 CIFAR-10 图片逐样本 argmax 统计判定通过 | TQZS-ACC-001~003 |
-| A-2 | 误差验收记录（加速器） | ResNet-20 金标准解密误差 `max_abs_error=2.67e-04`，超出 `atol=1e-4`，日志记录 `status=ACCEPTED`（经验收接受）；准确性用例逐样本解密数值比对阈值为 `atol=rtol=1e-1` | MXBY-ACC-003、TQZS-ACC-002/003 |
+| A-1 | 判定依据（加速器） | LR / LeNet-5 / ResNet-20 均以 100 张 CIFAR-10 图片（同一子集）逐样本 argmax 统计判定通过；LR 另有单批密文全流程证据（`max_abs_error=1.38e-11`、128 个结果回读文件与金标准逐字节一致，见 report.md §7.2.2） | TQZS-ACC-001~003 |
+| A-2 | 误差验收记录（加速器） | ResNet-20 金标准解密误差 `max_abs_error=2.67e-04`，超出 `atol=1e-4`，日志记录 `status=ACCEPTED`（经验收接受）；准确性用例逐样本解密数值比对阈值：LR 为 `atol=rtol=1e-4`，LeNet-5 / ResNet-20 为 `atol=rtol=1e-1`（均为日志原值） | MXBY-ACC-003、TQZS-ACC-001~003 |
 | A-3 | 平台模型集合（GPU） | GPU 平台实测模型为 ResNet-20，与 CPU / 加速器平台保持一致，便于跨平台横向对比 | TQZS-GPU-004 |
 | A-4 | 工具链出处（加速器） | 加速器侧编译与执行由 hekit provider `iie` 经 `fheacc-software-platform` 工程完成，调用链为 `make soft` → hekit build / gen-code / trace-audit → iie 运行时（`runtime_tool.py`）→ FPGA runtime 导出，版本与出处见 report.md §7.1.2 | MXBY-ACC-*、TQZS-ACC-001~003、JSQXN-001/002 |
 | A-5 | 耗时口径（CPU） | x² 精度冒烟变体（平方激活、纯密文乘法链）记录的耗时为端到端（编译 + 加密推理）合计，未单独拆分为编译时间与推理时间 | MXBY-CPU-001~003 |
@@ -1302,5 +1302,5 @@
 | 7.5 加速器日志 | `testing/fpga/{LR,LeNet5,resnet20,resnet32,fhe-mp-cnn-resnet20,fhe-mp-cnn-resnet32}.log` |
 | 7.1/7.2 加速器编译日志（30 测例） | `testing/fpga/compile_log/*.log` |
 | 7.1/7.2 加速器 FPGA 真机日志（30 测例） | `testing/fpga/fpga_runtime_log/*.log` |
-| 7.3 加速器逐样本准确率日志（2 模型 × 100 张 CIFAR-10 图片） | `testing/fpga/accuracy_log/{LeNet5,resnet20}/sample{0..99}.log` |
+| 7.3 加速器逐样本准确率日志（3 模型 × 100 张 CIFAR-10 图片） | `testing/fpga/accuracy_log/{lr_cifar10,LeNet5,resnet20}/sample{0..99}.log` |
 | 图表 | `testing/figures_7.{1..5}_*.png` |
